@@ -35,7 +35,7 @@ export function VisionMissionSection() {
       </SectionHeading>
 
       {/* A sarong spread flat: kepala kain (head panel) beside badan kain (body). */}
-      <div className="mt-10 overflow-hidden rounded-[4px] ring-2 ring-ink">
+      <div data-reveal="up" className="mt-10 overflow-hidden rounded-[4px] ring-2 ring-ink">
         <SongketDivider />
         <div className="grid md:grid-cols-[0.9fr_1.1fr]">
           <div className="flex bg-crimson text-white">
@@ -62,7 +62,7 @@ export function VisionMissionSection() {
           className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-16 -translate-x-1/2 bg-[linear-gradient(90deg,transparent,rgba(51,72,84,0.12)_48%,rgba(51,72,84,0.22)_50%,rgba(51,72,84,0.12)_52%,transparent)] md:block"
         />
         {[0, 1].map((page) => (
-          <ul key={page} className="grid gap-0 sm:grid-cols-2">
+          <ul key={page} data-stagger className="grid gap-0 sm:grid-cols-2">
             {vm.commitments.slice(page * 2, page * 2 + 2).map((c, j) => {
               const m = motifs[page * 2 + j];
               const Icon = m.icon;
@@ -88,7 +88,7 @@ export function VisionMissionSection() {
       <h3 className="mt-16 font-display text-xl font-bold text-ink">Cultural pillars</h3>
       <ul className="mt-5 space-y-4">
         {vm.values.map((v, i) => (
-          <li key={v.name} className={["md:mr-[14%]", "md:mx-[7%]", "md:ml-[14%]"][i]}>
+          <li key={v.name} data-reveal={i % 2 ? "right" : "left"} className={["md:mr-[14%]", "md:mx-[7%]", "md:ml-[14%]"][i]}>
             <div className="flex shadow-[0_10px_18px_-12px_rgba(51,72,84,0.6)]">
               <Fringe side="left" />
               <span aria-hidden="true" className="w-3 shrink-0" style={{ backgroundImage: songketFieldBackground, backgroundSize: "24px 24px" }} />

@@ -24,7 +24,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${fraunces.variable} ${jakarta.variable} antialiased`}>
+    <html lang="en-GB" className={`${fraunces.variable} ${jakarta.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Before paint: lets scroll-reveal CSS hide elements only when JS will reveal them. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen" style={{ backgroundImage: bungaTaburBackground, backgroundSize: "72px 72px" }}>{children}</body>
     </html>
   );

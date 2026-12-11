@@ -1,4 +1,5 @@
 import { ActionModalProvider } from "@/components/ActionModal";
+import { ScrollMotion } from "@/components/ScrollMotion";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { CommitteeSection } from "@/components/sections/CommitteeSection";
 import { FestivalSection } from "@/components/sections/FestivalSection";
@@ -22,6 +23,7 @@ export default function Home() {
         <FestivalSection />
       </main>
       <GetInvolvedFooter />
+      <ScrollMotion />
     </ActionModalProvider>
   );
 }

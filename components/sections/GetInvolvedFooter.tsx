@@ -49,7 +49,7 @@ export function GetInvolvedFooter() {
           {/* voices, embroidered in hoops */}
           <ul className="flex flex-col items-center gap-10 sm:flex-row sm:items-start sm:justify-center sm:gap-20" aria-label="Testimonials">
             {extras.testimonials.map((t, i) => (
-              <li key={t.name} className={i % 2 ? "sm:mt-20" : ""}>
+              <li key={t.name} data-reveal="up" className={i % 2 ? "sm:mt-20" : ""} style={{ ["--d" as string]: `${i * 160}ms` }}>
                 <Hoop className="w-72 sm:w-80">
                   <figure className="px-10 text-center">
                     <Quote className="mx-auto size-5 text-crimson" aria-hidden="true" />
@@ -67,7 +67,7 @@ export function GetInvolvedFooter() {
           {/* ways in, as ribbons hanging from a songket rail */}
           <div>
             <SongketDivider className="rounded-full" />
-            <ul className="grid items-start gap-5 px-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid items-start gap-5 px-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
               {extras.get_involved.map((g, i) => {
                 const { Icon, mode, cta } = actions[i];
                 const r = ribbons[i];
@@ -99,7 +99,7 @@ export function GetInvolvedFooter() {
       <footer className="bg-ink text-white">
         <SongketDivider />
         <PucukRebung down />
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-12 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-12 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]" data-stagger>
           <div className="space-y-4">
             <RantauLogo inverted />
             <p className="max-w-[44ch] text-sm leading-relaxed text-white/75">{about.summary}</p>

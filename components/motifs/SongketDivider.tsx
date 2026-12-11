@@ -64,6 +64,45 @@ const pucukRebung = svg(
    <path d='M12 10.6L13.8 13.3L12 16L10.2 13.3Z' fill='#E04462'/>`
 );
 
+/** Badan kain: gold flower lattice on a silk ground of `ground`. 32x32. */
+export const songketCloth = (ground: string) =>
+  svg(
+    32,
+    32,
+    `<rect width='32' height='32' fill='${ground}'/>
+     <path d='M0 16L16 0L32 16L16 32Z' fill='none' stroke='#E8B83A' stroke-opacity='.55' stroke-width='1' stroke-dasharray='2 1.5'/>
+     <g fill='url(#g)'>
+       <path d='M16 9L17.6 14.4L23 16L17.6 17.6L16 23L14.4 17.6L9 16L14.4 14.4Z'/>
+       <path d='M0 -3L1.2 -1.2L3 0L1.2 1.2L0 3L-1.2 1.2L-3 0L-1.2 -1.2Z' transform='translate(0 0)'/>
+       <path d='M0 -3L1.2 -1.2L3 0L1.2 1.2L0 3L-1.2 1.2L-3 0L-1.2 -1.2Z' transform='translate(32 0)'/>
+       <path d='M0 -3L1.2 -1.2L3 0L1.2 1.2L0 3L-1.2 1.2L-3 0L-1.2 -1.2Z' transform='translate(0 32)'/>
+       <path d='M0 -3L1.2 -1.2L3 0L1.2 1.2L0 3L-1.2 1.2L-3 0L-1.2 -1.2Z' transform='translate(32 32)'/>
+     </g>
+     <circle cx='16' cy='16' r='1.6' fill='${ground}'/>`
+  );
+
+/** Tepi kain: narrow gold border band for a cloth's long edges. 12x12. */
+export const clothEdge = (ground: string) =>
+  svg(
+    12,
+    12,
+    `<rect width='12' height='12' fill='url(#g)'/>
+     <path d='M6 1.5L10.5 6L6 10.5L1.5 6Z' fill='${ground}'/>
+     <path d='M6 4L8 6L6 8L4 6Z' fill='url(#g)'/>`
+  );
+
+/** Kepala band: gold pucuk rebung on the cloth's own colour. 24x22. */
+export const clothKepala = (ground: string) =>
+  svg(
+    24,
+    22,
+    `<rect width='24' height='22' fill='${ground}'/>
+     <path d='M1 22L12 3L23 22Z' fill='url(#g)'/>
+     <path d='M6 22L12 11.5L18 22Z' fill='${ground}'/>
+     <path d='M12 15L13.8 18.5L12 22L10.2 18.5Z' fill='url(#g)'/>
+     <circle cx='12' cy='1.6' r='1.2' fill='url(#g)'/>`
+  );
+
 /** Pucuk rebung turned sideways, pointing right. 16x24. */
 const pucukRebungSide = svg(
   16,

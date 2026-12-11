@@ -1,3 +1,6 @@
+import { HeroSlider } from "@/components/HeroSlider";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import { heroPhotos } from "@/data/photos";
 import { BungaRaya } from "./BungaRaya";
 import { songketFieldBackground } from "./SongketDivider";
 import { WauKiteShape } from "./WauKite";
@@ -14,7 +17,7 @@ function Tree({ x, y, r, shade = "#5E8C55" }: { x: number; y: number; r: number;
   );
 }
 
-/** Wau bulan flying over a stylised London park, framed in songket. */
+/** Songket-framed slider: the wau bulan over a London park first, then community photos. */
 export function HeroWauIllustration({ caption }: { caption: { title: string; items: string[] } }) {
   return (
     <figure
@@ -22,6 +25,13 @@ export function HeroWauIllustration({ caption }: { caption: { title: string; ite
       style={{ backgroundImage: songketFieldBackground, backgroundSize: "24px 24px", backgroundPosition: "center" }}
     >
       <div className="overflow-hidden rounded-[3px] border-2 border-gold bg-[#FBF6EC] shadow-[0_0_0_2px_var(--ink-primary)]">
+        <HeroSlider
+          label="Rantau UK in pictures"
+          slides={[
+            {
+              title: caption.title,
+              text: caption.items.join(" • "),
+              node: (
         <svg
           viewBox="0 0 480 320"
           className="block h-auto w-full"
@@ -128,11 +138,15 @@ export function HeroWauIllustration({ caption }: { caption: { title: string; ite
             </g>
           </g>
         </svg>
-
-        <figcaption className="border-t-2 border-gold bg-white px-4 py-3 text-center">
-          <span className="font-display text-base font-bold text-ink">{caption.title}</span>
-          <span className="mt-0.5 block text-sm text-ink-muted">{caption.items.join(" • ")}</span>
-        </figcaption>
+              ),
+            },
+            ...heroPhotos.map((p) => ({
+              title: p.title,
+              text: p.text,
+              node: <PhotoSlot photo={p} className="aspect-[3/2] w-full" sizes="(min-width: 1024px) 520px, 100vw" />,
+            })),
+          ]}
+        />
       </div>
 
       {(["-top-3 -left-3", "-top-3 -right-3", "-bottom-3 -left-3", "-bottom-3 -right-3"] as const).map((pos, i) => (
