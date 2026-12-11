@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -25,6 +25,69 @@ function WeftStripe() {
 export function HistorySection() {
   const strip = useRef<HTMLDivElement>(null);
   const move = (dir: 1 | -1) => strip.current?.scrollBy({ left: dir * 360, behavior: "smooth" });
+
+  // Edge autoscroll: resting the mouse near either end unrolls the cloth that way,
+  // slowly at the start of the zone and faster towards the very edge.
+  const speed = useRef(0);
+  const frame = useRef(0);
+  const [edge, setEdge] = useState<-1 | 0 | 1>(0);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  const roll = () => {
+    const el = strip.current;
+    if (!el || speed.current === 0) {
+      frame.current = 0;
+      return;
+    }
+    el.scrollLeft += speed.current;
+    const atEnd = speed.current > 0 ? el.scrollLeft >= el.scrollWidth - el.clientWidth - 1 : el.scrollLeft <= 0;
+    if (atEnd) {
+      setSpeed(0);
+      frame.current = 0;
+      return;
+    }
+    frame.current = requestAnimationFrame(roll);
+  };
+
+  // After rolling, glide on to the next year in the same direction, then turn
+  // snapping back on (turning it on mid-card would yank the strip backwards).
+  const settle = (dir: number) => {
+    const el = strip.current;
+    if (!el) return;
+    const base = el.getBoundingClientRect().left - el.scrollLeft;
+    const starts = Array.from(el.querySelectorAll("ol > li"), (li) => li.getBoundingClientRect().left - base);
+    const target = dir > 0 ? starts.find((x) => x > el.scrollLeft + 1) : starts.reverse().find((x) => x < el.scrollLeft - 1);
+    el.scrollTo({ left: target ?? el.scrollLeft, behavior: "smooth" });
+    window.setTimeout(() => {
+      if (speed.current === 0) el.style.scrollSnapType = "";
+    }, 700);
+  };
+
+  const setSpeed = (s: number) => {
+    const was = speed.current;
+    speed.current = s;
+    setEdge(s > 0 ? 1 : s < 0 ? -1 : 0);
+    if (s) {
+      // mandatory snapping fights a continuous scroll
+      if (strip.current) strip.current.style.scrollSnapType = "none";
+      if (!frame.current) frame.current = requestAnimationFrame(roll);
+    } else if (was) {
+      settle(was);
+    }
+  };
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const zone = Math.min(180, r.width * 0.22);
+    const x = e.clientX - r.left;
+    let t = x > r.width - zone ? (x - (r.width - zone)) / zone : x < zone ? -(zone - x) / zone : 0;
+    // nothing left to unroll that way
+    if ((t < 0 && el.scrollLeft <= 0) || (t > 0 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 1)) t = 0;
+    setSpeed(t * Math.abs(t) * 9);
+  };
 
   return (
     <section id="history" aria-labelledby="history-title" className="py-16">
@@ -54,11 +117,13 @@ export function HistorySection() {
           tabIndex={0}
           role="region"
           aria-label="History timeline. Scroll sideways to unroll the years."
+          onPointerMove={onPointerMove}
+          onPointerLeave={() => setSpeed(0)}
           className="snap-x snap-mandatory overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson [scrollbar-color:var(--accent-gold)_transparent]"
         >
           <div className="w-max bg-[#FFFDF6] shadow-[0_24px_40px_-30px_rgba(51,72,84,0.6)]" style={{ backgroundImage: CLOTH }}>
             <SongketDivider />
-            <ol className="flex">
+            <ol className="flex" data-stagger>
               {history.milestones.map((m, i) => (
                 <li key={m.year} className="flex snap-start">
                   <article className="flex w-[290px] flex-col gap-3 px-6 pt-6 pb-7 sm:w-[330px]">
@@ -89,6 +154,18 @@ export function HistorySection() {
           </div>
         </div>
         <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-page to-transparent" />
+        {/* cue that shows which way the cloth is unrolling */}
+        {([-1, 1] as const).map((d) => (
+          <span
+            key={d}
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-1/2 z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ink text-gold shadow-[inset_0_0_0_2px_var(--ink-primary),inset_0_0_0_3.5px_var(--accent-gold),0_8px_16px_-6px_rgba(0,0,0,0.5)] transition-opacity duration-300 ${
+              d < 0 ? "left-10 sm:left-14" : "right-4"
+            } ${edge === d ? "opacity-100" : "opacity-0"}`}
+          >
+            {d < 0 ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+          </span>
+        ))}
       </div>
     </section>
   );

@@ -20,9 +20,9 @@ export function SectionHeading({
   titleClassName?: string;
 }) {
   return (
-    <div className={className}>
+    <div className={className} data-reveal="heading">
       <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="relative grid size-10 shrink-0 place-items-center">
+        <span aria-hidden="true" className="sh-lozenge relative grid size-10 shrink-0 place-items-center">
           <span
             className={cn(
               "absolute inset-[5px] rotate-45 rounded-[2px] shadow-[inset_0_0_0_2px_var(--sq),inset_0_0_0_3.5px_var(--accent-gold)]",
@@ -31,8 +31,8 @@ export function SectionHeading({
           />
           <span className="relative font-display text-[0.8rem] font-bold text-gold">{n}</span>
         </span>
-        <p className={cn("font-display text-lg italic", dark ? "text-white/80" : "text-ink-muted")}>{label}</p>
-        <span aria-hidden="true" className="h-px w-16 bg-linear-to-r from-gold to-transparent sm:w-28" />
+        <p className={cn("sh-label font-display text-lg italic", dark ? "text-white/80" : "text-ink-muted")}>{label}</p>
+        <span aria-hidden="true" className="sh-thread h-px w-16 bg-linear-to-r from-gold to-transparent sm:w-28" />
       </div>
       <h2
         id={id}

@@ -35,8 +35,9 @@ export function CommitteeSection() {
                 style={{ background: BAMBOO }}
               />
               <article
+                data-reveal="unfurl"
                 className={`relative flex flex-col text-white shadow-[0_18px_28px_-18px_rgba(0,0,0,0.65)] ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.5deg]"} origin-top`}
-                style={{ backgroundImage: songketCloth(ground), backgroundSize: "32px 32px" }}
+                style={{ backgroundImage: songketCloth(ground), backgroundSize: "32px 32px", ["--d" as string]: `${(i % 4) * 140}ms` }}
               >
                 {/* the fold over the pole, shaded */}
                 <span aria-hidden="true" className="h-4 bg-linear-to-b from-black/45 to-transparent" />

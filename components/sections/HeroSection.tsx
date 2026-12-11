@@ -115,6 +115,7 @@ export function HeroSection() {
       {/* Key facts woven into a name tape, stitched across the cloth's end. */}
       <div className="relative z-10 mx-auto -mt-2 max-w-5xl -rotate-1 px-2">
         <dl
+          data-stagger
           className="grid grid-cols-2 gap-y-4 bg-ink px-6 py-5 text-white shadow-[0_14px_24px_-14px_rgba(0,0,0,0.6)] outline-1 -outline-offset-[6px] outline-gold/60 outline-dashed sm:grid-cols-3 lg:grid-cols-5 [clip-path:polygon(0_0,100%_0,98.6%_50%,100%_100%,0_100%,1.4%_50%)]"
           style={{ backgroundImage: weaveBackground, backgroundSize: "18px 18px" }}
         >
@@ -122,7 +123,8 @@ export function HeroSection() {
             <div key={f.label} className={`relative flex flex-col items-center text-center ${i === 4 ? "col-span-2 sm:col-span-1" : ""}`}>
               {i > 0 && <span aria-hidden="true" className="absolute top-1/2 -left-1 hidden size-2 -translate-y-1/2 rotate-45 bg-crimson ring-1 ring-gold lg:block" />}
               <dt className="order-2 text-xs text-white/75 sm:text-sm">{f.label}</dt>
-              <dd className="order-1 font-display text-3xl font-bold text-gold sm:text-4xl">{f.value}</dd>
+              {/* the founding year stays still; the counts count up */}
+              <dd data-count={i > 0 || undefined} className="order-1 font-display tabular-nums text-3xl font-bold text-gold sm:text-4xl">{f.value}</dd>
             </div>
           ))}
         </dl>

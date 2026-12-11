@@ -24,7 +24,7 @@ const buttonVariants = cva(
         // Kain: plain cloth with a gold weft line along the bottom.
         kain: "rounded-[4px] border-ink/30 bg-white/70 font-semibold text-ink shadow-[inset_0_-2px_0_var(--accent-gold)] hover:border-ink hover:bg-white",
         kainDark:
-          "rounded-[4px] border-white/35 bg-transparent font-semibold text-white shadow-[inset_0_-2px_0_var(--accent-gold)] hover:border-white hover:bg-white/10",
+          "rounded-[4px] border-white/70 bg-black/30 font-semibold text-white shadow-[inset_0_-3px_0_var(--accent-gold)] hover:border-white hover:bg-black/45",
       },
       size: {
         default:

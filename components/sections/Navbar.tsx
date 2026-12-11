@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useActionModal } from "@/components/ActionModal";
 import { RantauLogo } from "@/components/motifs/RantauLogo";
@@ -17,6 +18,20 @@ const links = [
 export function Navbar() {
   const openModal = useActionModal();
   const join = content.optional_extras.get_involved[0];
+  // Tuck the bar away while reading down; bring it back on any scroll up.
+  const [tucked, setTucked] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setTucked(y > 320 && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
@@ -24,7 +39,11 @@ export function Navbar() {
         Demo content — fictional organisation • WEB &apos;26 hackathon • All times UK (Europe/London)
       </div>
       <SongketDivider />
-      <header className="sticky top-0 z-40 border-b border-subtle bg-page/90 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 border-b border-subtle bg-page/90 backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] focus-within:translate-y-0 motion-reduce:transition-none ${
+          tucked ? "-translate-y-full" : ""
+        }`}
+      >
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <a href="#top" className="rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" aria-label="Rantau UK, back to top">
             <RantauLogo />

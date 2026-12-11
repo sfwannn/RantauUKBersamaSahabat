@@ -10,6 +10,8 @@ import { mapZones, RiversideMapIllustration } from "@/components/motifs/Riversid
 import { WauKiteShape } from "@/components/motifs/WauKite";
 import { PucukRebung, SongketDivider, weaveBackground } from "@/components/motifs/SongketDivider";
 import { SectionHeading } from "@/components/SectionHeading";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import { zonePhotos } from "@/data/photos";
 import { content } from "@/lib/content";
 import { kain } from "@/lib/songket";
 import { cn } from "@/lib/utils";
@@ -60,7 +62,7 @@ export function FestivalSection() {
               </SectionHeading>
               <p className="mt-3 font-display text-2xl text-white italic">{ev.tagline}</p>
             </div>
-            <ul className="space-y-2">
+            <ul className="space-y-2" data-stagger>
               {[
                 { Icon: CalendarDays, text: ev.dates.display },
                 { Icon: Clock, text: `${ev.hours} (${ev.dates.timezone})` },
@@ -73,26 +75,34 @@ export function FestivalSection() {
               ))}
             </ul>
           </div>
-          <p className="mt-6 max-w-[68ch] leading-relaxed text-white/80">{ev.description}</p>
+          <p data-reveal="up" className="mt-6 max-w-[68ch] leading-relaxed text-white/80">{ev.description}</p>
 
           {/* last year, chalked on the gate board */}
-          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4" data-stagger>
             {ev.last_year.map((s) => (
               <div key={s.label} className="flex flex-col">
                 <dt className="text-sm text-white/70">{s.label}</dt>
-                <dd className="order-first font-display text-4xl font-bold text-gold">{s.value}</dd>
+                <dd data-count className="order-first font-display text-4xl font-bold text-gold tabular-nums">{s.value}</dd>
               </div>
             ))}
           </dl>
 
           {/* zones as stalls along Jalan Makan */}
           <h3 className="mt-12 font-display text-2xl font-bold">Walk the stalls</h3>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-stagger>
             {ev.highlights.map((h, i) => {
               const Icon = zoneIcons[i];
               return (
-                <li key={h.title} className="flex flex-col">
+                <li key={h.title} className="group flex flex-col">
                   <Awning a={awnings[i][0]} b={awnings[i][1]} />
+                  {/* stall photo: zooms and brightens on hover, like a lit stall */}
+                  <div className="relative">
+                    <PhotoSlot photo={zonePhotos[i]} className="aspect-[4/3]" sizes="(min-width: 1024px) 220px, (min-width: 640px) 50vw, 100vw" />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-linear-to-t from-ink/55 to-transparent transition-opacity duration-500 group-hover:opacity-0"
+                    />
+                  </div>
                   <div className="flex flex-1 flex-col gap-2 rounded-b-[3px] bg-[#FFFDF6] px-4 pt-3 pb-5 text-ink">
                     <Icon className="size-6 text-crimson" />
                     <h4 className="font-display text-lg leading-snug font-bold" lang="ms">
@@ -106,7 +116,7 @@ export function FestivalSection() {
             })}
           </ul>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+          <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.1fr]" data-stagger>
             {/* programme board */}
             <div className={cn(kain, "bg-white p-5 text-ink ring-0 sm:p-6")}>
               <h3 className="font-display text-2xl font-bold">Programme</h3>
@@ -171,7 +181,7 @@ export function FestivalSection() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-3" data-reveal="up">
             {ev.ctas.map((c, i) => (
               <Button
                 key={c.label}

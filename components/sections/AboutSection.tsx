@@ -7,7 +7,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Hoop, Spool } from "@/components/motifs/Craft";
 import { UKChapterMap } from "@/components/motifs/UKChapterMap";
+import { PhotoSlot } from "@/components/PhotoSlot";
 import { chapterDetails } from "@/data/chapters";
+import { chapterPhotos } from "@/data/photos";
 import { content } from "@/lib/content";
 import { kain } from "@/lib/songket";
 import { cn } from "@/lib/utils";
@@ -30,7 +32,7 @@ export function AboutSection() {
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.15fr]">
         <div className="space-y-8">
           {/* hang tag on a thread */}
-          <div className="relative pl-6">
+          <div className="relative pl-6" data-reveal="left">
             <svg aria-hidden="true" viewBox="0 0 40 60" className="absolute top-2 -left-1 h-14 w-9">
               <path d="M30 26C10 24 4 6 18 4s14 18 2 30" fill="none" stroke="#C9971C" strokeWidth="1.6" />
             </svg>
@@ -45,9 +47,9 @@ export function AboutSection() {
             </figure>
           </div>
 
-          <p className="max-w-[60ch] leading-relaxed text-ink-muted">{about.description}</p>
+          <p data-reveal="up" className="max-w-[60ch] leading-relaxed text-ink-muted">{about.description}</p>
 
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+          <div data-reveal="up" className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
             <Hoop className="w-56 shrink-0 sm:w-64">
               <UKChapterMap active={active} onSelect={setActive} className="h-[82%] w-auto" />
             </Hoop>
@@ -58,7 +60,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        <Tabs value={active} onValueChange={setActive} className="gap-0">
+        <Tabs value={active} onValueChange={setActive} className="gap-0" data-reveal="right">
           <p className="font-display text-lg text-ink-muted italic">Pick a spool: {about.chapters.length} regional chapters</p>
           {/* spool rack */}
           <div className="relative mt-4">
@@ -90,7 +92,7 @@ export function AboutSection() {
             return (
               <TabsContent key={c} value={c} className="mt-4">
                 {/* the thread runs down from the chosen spool into its swatch */}
-                <div className={cn(kain, "overflow-hidden bg-white animate-in fade-in-0 slide-in-from-top-1 duration-300")}>
+                <div className={cn(kain, "group overflow-hidden bg-white animate-in fade-in-0 slide-in-from-top-1 duration-300")}>
                   <div
                     aria-hidden="true"
                     className="h-4"
@@ -100,6 +102,7 @@ export function AboutSection() {
                         "repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 2px, transparent 2px 7px), repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 4px)",
                     }}
                   />
+                  <PhotoSlot photo={chapterPhotos[about.chapters.indexOf(c)]} className="aspect-[16/7]" sizes="(min-width: 1024px) 600px, 100vw" />
                   <div className="space-y-5 p-6">
                     <div className="flex items-end justify-between gap-4">
                       <div>
