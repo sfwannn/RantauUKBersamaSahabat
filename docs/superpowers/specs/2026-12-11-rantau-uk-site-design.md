@@ -68,3 +68,9 @@ A single `<dialog>` reused for tickets / join / volunteer / stall / affiliate / 
 
 ## Left to the builder
 Exact spacing, icon drawings, motif tiles per milestone, breakpoints.
+
+## Changes made during the build (frontend-design review)
+- I dropped the mono label face. Mono data labels are a generated-page tell, so data uses Familjen Grotesk with tabular figures.
+- Nav links aren't numbered, because the sections aren't a sequence. Only the timeline is ordered.
+- I cut back the motion: no scroll reveals and no twinkling lights. The one orchestrated moment is the hero (the kite launches, the headline settles, the string draws in), plus a slow sway on the kite. The countdown is a static day count.
+- I redrew the kite's tail as an upward crescent, so it reads as a wau bulan.
