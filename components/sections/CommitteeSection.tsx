@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PortraitPlaceholder } from "@/components/motifs/Craft";
 import { clothEdge, clothKepala, Rambu, songketCloth } from "@/components/motifs/SongketDivider";
 import { content } from "@/lib/content";
+import { useEdgeRoll } from "@/lib/useEdgeRoll";
 
 const { committee } = content;
 
@@ -20,7 +21,8 @@ const BAMBOO =
   "repeating-linear-gradient(90deg, transparent 0 128px, rgba(92,69,53,0.55) 128px 131px, rgba(255,255,255,0.35) 131px 133px, transparent 133px 140px), linear-gradient(180deg, #E8D3A0 0%, #C9A86A 45%, #9C7C45 100%)";
 
 export function CommitteeSection() {
-  const strip = useRef<HTMLDivElement>(null);
+  // Edge autoscroll: resting the mouse near either end slides the strip that way.
+  const { ref: strip, edge, handlers } = useEdgeRoll("ul > li");
   // Which ends of the line have more cloth past them, so the fades only show there.
   const [more, setMore] = useState({ left: false, right: true });
   const onScroll = () => {
@@ -32,42 +34,13 @@ export function CommitteeSection() {
     if (left !== more.left || right !== more.right) setMore({ left, right });
   };
 
-  // Auto-scroll: slide on by one cloth every few seconds, back to the start after the last.
-  // It holds while the pointer or keyboard focus is on the strip, for a while after anyone
-  // scrolls it themselves, while it's off screen, and stays off for reduced motion.
-  const [playing, setPlaying] = useState(true);
-  const hold = useRef(false);
-  const lastTouched = useRef(0);
-  const touched = () => (lastTouched.current = Date.now());
-
   // Slide along the pole by one cloth (its width plus the gap).
-  const step = (dir: 1 | -1) => {
+  const move = (dir: 1 | -1) => {
     const el = strip.current;
     const first = el?.querySelector("li");
     if (!el || !first) return;
     el.scrollBy({ left: dir * (first.getBoundingClientRect().width + 24), behavior: "smooth" });
   };
-  const move = (dir: 1 | -1) => {
-    touched();
-    step(dir);
-  };
-
-  useEffect(() => {
-    const el = strip.current;
-    if (!el || !playing || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let visible = false;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
-    io.observe(el);
-    const id = window.setInterval(() => {
-      if (!visible || hold.current || document.hidden || Date.now() - lastTouched.current < 6000) return;
-      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 16) el.scrollTo({ left: 0, behavior: "smooth" });
-      else step(1);
-    }, 3500);
-    return () => {
-      window.clearInterval(id);
-      io.disconnect();
-    };
-  }, [playing]);
 
   return (
     <section id="committee" aria-labelledby="committee-title" className="py-16">
@@ -76,16 +49,6 @@ export function CommitteeSection() {
           Led by volunteers from across Malaysia &amp; the UK.
         </SectionHeading>
         <div className="flex gap-2">
-          <Button
-            variant="kain"
-            size="icon-lg"
-            className="size-11"
-            onClick={() => setPlaying((p) => !p)}
-            aria-pressed={!playing}
-            aria-label={playing ? "Pause automatic scrolling" : "Resume automatic scrolling"}
-          >
-            {playing ? <Pause /> : <Play />}
-          </Button>
           <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(-1)} aria-label="Previous committee members">
             <ChevronLeft />
           </Button>
@@ -103,12 +66,7 @@ export function CommitteeSection() {
           role="region"
           aria-label="Committee members. Scroll sideways to see everyone."
           onScroll={onScroll}
-          onPointerEnter={(e) => e.pointerType === "mouse" && (hold.current = true)}
-          onPointerLeave={() => (hold.current = false)}
-          onFocus={() => (hold.current = true)}
-          onBlur={() => (hold.current = false)}
-          onTouchStart={touched}
-          onWheel={touched}
+          {...handlers}
           className="snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:scroll-px-8 sm:px-8 [scrollbar-color:var(--accent-gold)_transparent]"
         >
           <div className="relative w-max pt-3">
@@ -182,6 +140,18 @@ export function CommitteeSection() {
           aria-hidden="true"
           className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-page to-transparent transition-opacity duration-300 ${more.right ? "opacity-100" : "opacity-0"}`}
         />
+        {/* cue that shows which way the line is sliding */}
+        {([-1, 1] as const).map((d) => (
+          <span
+            key={d}
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-1/2 z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ink text-gold shadow-[inset_0_0_0_2px_var(--ink-primary),inset_0_0_0_3.5px_var(--accent-gold),0_8px_16px_-6px_rgba(0,0,0,0.5)] transition-opacity duration-300 ${
+              d < 0 ? "left-4" : "right-4"
+            } ${edge === d ? "opacity-100" : "opacity-0"}`}
+          >
+            {d < 0 ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+          </span>
+        ))}
       </div>
     </section>
   );
