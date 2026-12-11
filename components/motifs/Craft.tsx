@@ -141,13 +141,14 @@ export function StringLights({ className }: { className?: string }) {
   );
 }
 
-/** Zigzag "pinking shears" bottom edge for clip-path. */
-export const pinkedEdge = (() => {
-  const n = 22;
-  const pts = ["0 0", "100% 0", "100% calc(100% - 7px)"];
-  for (let k = 1; k <= n; k++) {
-    const x = (100 - (k * 100) / n).toFixed(3);
-    pts.push(`${x}% ${k % 2 ? "100%" : "calc(100% - 7px)"}`);
-  }
-  return `polygon(${pts.join(",")})`;
-})();
+/** Neutral photo placeholder: grey silhouette until real portraits are added. */
+export function PortraitPlaceholder({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+      <rect width="120" height="120" fill="#E2E3E6" />
+      <path d="M120 0V120H40Z" fill="#D5D7DA" opacity="0.6" />
+      <circle cx="60" cy="46" r="27" fill="#B6B8BC" />
+      <path d="M18 120C18 92 34 76 46 74C51 78 55 79 60 79C65 79 69 78 74 74C86 76 102 92 102 120Z" fill="#B6B8BC" />
+    </svg>
+  );
+}
