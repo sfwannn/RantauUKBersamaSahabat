@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { bungaTaburBackground } from "@/components/motifs/SongketDivider";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${fraunces.variable} ${jakarta.variable} antialiased`}>
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen" style={{ backgroundImage: bungaTaburBackground, backgroundSize: "72px 72px" }}>{children}</body>
     </html>
   );
 }

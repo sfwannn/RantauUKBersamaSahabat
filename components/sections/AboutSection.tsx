@@ -1,13 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Users } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SectionHeading } from "@/components/SectionHeading";
+import { songketFieldBackground } from "@/components/motifs/SongketDivider";
 import { UKChapterMap } from "@/components/motifs/UKChapterMap";
 import { chapterDetails } from "@/data/chapters";
 import { content } from "@/lib/content";
+import { kain } from "@/lib/songket";
+import { cn } from "@/lib/utils";
 
 const { about } = content;
 
@@ -16,18 +20,22 @@ export function AboutSection() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="px-4 py-16 sm:px-8">
-      <p className="kicker">01 / What is Rantau UK</p>
-      <h2 id="about-title" className="section-title mt-2">
+      <SectionHeading n="01" label="What is Rantau UK" id="about-title">
         A nationwide kampung across Britain.
-      </h2>
+      </SectionHeading>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-2">
         <div className="space-y-6">
-          <blockquote className="rounded-r-xl border-l-4 border-gold bg-white/80 p-5 font-display text-lg leading-relaxed text-ink italic">
-            {about.name_meaning}
+          <blockquote className="flex overflow-hidden rounded-[4px] bg-white/85 ring-1 ring-ink/12">
+            <span
+              aria-hidden="true"
+              className="w-3 shrink-0"
+              style={{ backgroundImage: songketFieldBackground, backgroundSize: "24px 24px", backgroundPosition: "center" }}
+            />
+            <p className="p-5 font-display text-lg leading-relaxed text-ink italic">{about.name_meaning}</p>
           </blockquote>
           <p className="max-w-[62ch] leading-relaxed text-ink-muted">{about.description}</p>
-          <div className="grid items-center gap-4 rounded-2xl border border-subtle bg-[#FBF6EC] p-4 sm:grid-cols-[auto_1fr]">
+          <div className={cn(kain, "grid items-center gap-4 bg-[#FBF6EC] p-4 shadow-[inset_0_0_0_3px_#FBF6EC,inset_0_0_0_4px_rgba(201,151,28,0.5)] sm:grid-cols-[auto_1fr]")}>
             <UKChapterMap active={active} onSelect={setActive} />
             <div className="text-sm leading-relaxed text-ink-muted">
               <p className="font-display text-lg font-bold text-ink">{about.chapters.length} chapters, one network</p>
@@ -39,12 +47,15 @@ export function AboutSection() {
         </div>
 
         <Tabs value={active} onValueChange={setActive} className="gap-4">
-          <TabsList aria-label="Regional chapters" className="h-auto w-full flex-wrap group-data-horizontal/tabs:h-auto justify-start gap-1.5 bg-transparent p-0">
+          <TabsList
+            aria-label="Regional chapters"
+            className="h-auto w-full flex-wrap justify-start gap-1.5 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
+          >
             {about.chapters.map((c) => (
               <TabsTrigger
                 key={c}
                 value={c}
-                className="h-9 flex-none rounded-full border-ink/20 bg-white/70 px-3.5 text-ink data-active:border-crimson data-active:bg-crimson data-active:text-white"
+                className="h-9 flex-none rounded-[3px] border-ink/20 bg-white/75 px-3.5 text-ink shadow-none data-active:border-crimson data-active:bg-crimson data-active:text-white data-active:shadow-[inset_0_-3px_0_var(--accent-gold)]"
               >
                 {c}
               </TabsTrigger>
@@ -54,20 +65,26 @@ export function AboutSection() {
             const d = chapterDetails[c];
             return (
               <TabsContent key={c} value={c}>
-                <Card className="gap-0 py-0 ring-subtle animate-in fade-in-0 duration-300">
+                <Card className={`gap-0 py-0 animate-in fade-in-0 duration-300 ${kain}`}>
                   <CardContent className="space-y-5 p-6">
-                    <div>
-                      <p className="text-xs font-semibold text-ink-muted">Regional chapter</p>
-                      <h3 className="font-display text-3xl font-bold text-ink">{c}</h3>
+                    <div className="flex items-end justify-between gap-4 border-b border-dashed border-gold pb-4">
+                      <div>
+                        <p className="font-display text-sm text-ink-muted italic">Regional chapter</p>
+                        <h3 className="font-display text-3xl font-bold text-ink">{c}</h3>
+                      </div>
+                      <p className="shrink-0 text-right">
+                        <span className="block font-display text-4xl leading-none font-bold text-crimson">{d.societies}</span>
+                        <span className="text-xs text-ink-muted">societies</span>
+                      </p>
                     </div>
                     <div>
-                      <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
+                      <p className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-ink-muted">
                         <MapPin className="size-3.5 text-crimson" aria-hidden="true" /> Hub cities
                       </p>
                       <ul className="flex flex-wrap gap-1.5">
                         {d.hubs.map((h) => (
                           <li key={h}>
-                            <Badge variant="outline" className="h-7 rounded-full border-ink/20 px-3 text-sm text-ink">
+                            <Badge variant="outline" className="h-7 rounded-[3px] border-ink/20 bg-[#FBF6EC] px-3 text-sm text-ink">
                               {h}
                             </Badge>
                           </li>
@@ -75,12 +92,7 @@ export function AboutSection() {
                       </ul>
                     </div>
                     <p className="font-display text-lg leading-relaxed text-ink">{d.highlight}</p>
-                    <p className="flex items-start gap-2 rounded-lg bg-accent p-3 text-sm text-ink">
-                      <Users className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                      <span>
-                        <strong className="font-semibold">{d.societies} affiliated societies.</strong> {d.context}
-                      </span>
-                    </p>
+                    <p className="text-sm leading-relaxed text-ink-muted">{d.context}</p>
                   </CardContent>
                 </Card>
               </TabsContent>

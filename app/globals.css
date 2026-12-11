@@ -34,7 +34,7 @@
   --border: var(--border-subtle);
   --input: rgba(51, 72, 84, 0.22);
   --ring: var(--accent-crimson);
-  --radius: 0.875rem;
+  --radius: 0.375rem;
 }
 
 @theme inline {
@@ -89,11 +89,6 @@
   body {
     @apply text-foreground;
     background-color: var(--bg-page);
-    /* dot grid + faint batik hibiscus watermark */
-    background-image:
-      radial-gradient(rgba(51, 72, 84, 0.07) 1px, transparent 1.2px),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23334854' stroke-opacity='0.055' stroke-width='1.4'%3E%3Cg transform='translate(70 70)'%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(72)'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(144)'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(216)'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(288)'/%3E%3Ccircle r='5'/%3E%3C/g%3E%3Cpath d='M150 190c20-30 50-30 70 0M160 200c14-18 36-18 50 0'/%3E%3Cpath d='M195 40l10 10-10 10-10-10z M40 200l7 7-7 7-7-7z'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 18px 18px, 260px 260px;
   }
   section[id] {
     scroll-margin-top: 5.5rem;
@@ -101,15 +96,6 @@
   ::selection {
     background: var(--accent-gold);
     color: var(--ink-primary);
-  }
-}
-
-@layer components {
-  .kicker {
-    @apply text-xs font-semibold tracking-[0.14em] text-crimson uppercase;
-  }
-  .section-title {
-    @apply font-display text-3xl leading-[1.1] font-bold tracking-tight text-ink sm:text-4xl;
   }
 }
 

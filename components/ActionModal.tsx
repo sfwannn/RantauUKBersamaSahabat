@@ -158,7 +158,7 @@ export function ActionModalProvider({ children }: { children: ReactNode }) {
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-md">
-          <SongketDivider className="border-t-0" />
+          <SongketDivider />
           {state && !done && (
             <form onSubmit={handleSubmit} className="grid gap-4 p-5">
               <DialogHeader>
@@ -177,7 +177,7 @@ export function ActionModalProvider({ children }: { children: ReactNode }) {
               </Field>
               <ModeFields mode={state.mode} />
               <DialogFooter className="mx-0 mb-0 rounded-none border-0 bg-transparent p-0 pt-1">
-                <Button type="submit" size="lg" className="w-full bg-crimson px-5 text-white hover:bg-crimson-dark sm:w-auto">
+                <Button type="submit" size="lg" variant="songket" className="w-full px-5 sm:w-auto">
                   {submitLabel[state.mode]}
                 </Button>
               </DialogFooter>
@@ -190,7 +190,7 @@ export function ActionModalProvider({ children }: { children: ReactNode }) {
               <DialogDescription className="max-w-xs text-ink-muted">
                 This is a demo, so nothing was sent or saved. Close this window to keep exploring.
               </DialogDescription>
-              <Button variant="outline" size="lg" className="mt-2 px-5" onClick={() => setOpen(false)}>
+              <Button variant="kain" size="lg" className="mt-2 px-5" onClick={() => setOpen(false)}>
                 Close
               </Button>
             </div>

@@ -18,6 +18,13 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // Songket: crimson silk edged with a gold thread.
+        songket:
+          "rounded-[4px] bg-crimson font-semibold text-white shadow-[inset_0_0_0_2px_var(--accent-crimson),inset_0_0_0_3px_rgba(249,197,53,0.9)] hover:bg-crimson-dark hover:shadow-[inset_0_0_0_2px_var(--accent-crimson-dark),inset_0_0_0_3px_var(--accent-gold)]",
+        // Kain: plain cloth with a gold weft line along the bottom.
+        kain: "rounded-[4px] border-ink/30 bg-white/70 font-semibold text-ink shadow-[inset_0_-2px_0_var(--accent-gold)] hover:border-ink hover:bg-white",
+        kainDark:
+          "rounded-[4px] border-white/35 bg-transparent font-semibold text-white shadow-[inset_0_-2px_0_var(--accent-gold)] hover:border-white hover:bg-white/10",
       },
       size: {
         default:

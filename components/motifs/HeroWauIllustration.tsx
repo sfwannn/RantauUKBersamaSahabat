@@ -1,5 +1,5 @@
 import { BungaRaya } from "./BungaRaya";
-import { songketBackground } from "./SongketDivider";
+import { songketFieldBackground } from "./SongketDivider";
 import { WauKiteShape } from "./WauKite";
 
 function Tree({ x, y, r, shade = "#5E8C55" }: { x: number; y: number; r: number; shade?: string }) {
@@ -18,10 +18,10 @@ function Tree({ x, y, r, shade = "#5E8C55" }: { x: number; y: number; r: number;
 export function HeroWauIllustration({ caption }: { caption: { title: string; items: string[] } }) {
   return (
     <figure
-      className="relative rounded-[1.4rem] p-3 shadow-[0_18px_40px_-18px_rgba(51,72,84,0.45)] ring-2 ring-ink"
-      style={{ backgroundImage: songketBackground, backgroundSize: "28px 14px" }}
+      className="relative rounded-[6px] p-3 shadow-[0_22px_44px_-24px_rgba(51,72,84,0.6)] ring-2 ring-ink"
+      style={{ backgroundImage: songketFieldBackground, backgroundSize: "24px 24px", backgroundPosition: "center" }}
     >
-      <div className="overflow-hidden rounded-xl border-2 border-ink bg-[#FBF6EC]">
+      <div className="overflow-hidden rounded-[3px] border-2 border-gold bg-[#FBF6EC] shadow-[0_0_0_2px_var(--ink-primary)]">
         <svg
           viewBox="0 0 480 320"
           className="block h-auto w-full"
@@ -129,7 +129,7 @@ export function HeroWauIllustration({ caption }: { caption: { title: string; ite
           </g>
         </svg>
 
-        <figcaption className="border-t-2 border-ink bg-white px-4 py-3 text-center">
+        <figcaption className="border-t-2 border-gold bg-white px-4 py-3 text-center">
           <span className="font-display text-base font-bold text-ink">{caption.title}</span>
           <span className="mt-0.5 block text-sm text-ink-muted">{caption.items.join(" • ")}</span>
         </figcaption>

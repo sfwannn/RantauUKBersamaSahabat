@@ -6,7 +6,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useActionModal, type ModalMode } from "@/components/ActionModal";
 import { RantauLogo } from "@/components/motifs/RantauLogo";
-import { SongketDivider } from "@/components/motifs/SongketDivider";
+import { PucukRebung, SongketDivider } from "@/components/motifs/SongketDivider";
+import { SectionHeading } from "@/components/SectionHeading";
+import { kain } from "@/lib/songket";
+import { cn } from "@/lib/utils";
 import { content } from "@/lib/content";
 
 const { optional_extras: extras, contact, footer, about } = content;
@@ -32,16 +35,16 @@ export function GetInvolvedFooter() {
     <>
       <div className="mx-auto max-w-[1240px] border-x border-subtle bg-white/35">
       <section id="join" aria-labelledby="join-title" className="px-4 py-16 sm:px-8">
-        <p className="kicker">06 / Get involved</p>
-        <h2 id="join-title" className="section-title mt-2">
+        <SectionHeading n="06" label="Get involved" id="join-title">
           Find your people here.
-        </h2>
+        </SectionHeading>
 
         <ul className="mt-10 grid gap-5 md:grid-cols-2" aria-label="Testimonials">
           {extras.testimonials.map((t) => (
             <li key={t.name}>
-              <figure className="h-full rounded-2xl border border-subtle bg-white/85 p-6">
-                <Quote className="size-7 text-gold" aria-hidden="true" />
+              <figure className={cn(kain, "relative h-full bg-white p-6 pl-8")}>
+                <span aria-hidden="true" className="absolute inset-y-4 left-0 w-1.5 bg-linear-to-b from-[#FFE59A] via-gold to-[#C9971C]" />
+                <Quote className="size-7 text-crimson" aria-hidden="true" />
                 <blockquote className="mt-3 font-display text-xl leading-snug text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-4 text-sm">
                   <span className="font-semibold text-ink">{t.name}</span>
@@ -57,16 +60,17 @@ export function GetInvolvedFooter() {
             const { Icon, mode, cta } = actions[i];
             return (
               <li key={g.title}>
-                <Card className="h-full ring-subtle">
+                <Card className={cn(kain, "h-full")}>
                   <CardContent className="flex h-full flex-col gap-3 px-5">
-                    <span className="grid size-11 place-items-center rounded-full bg-crimson text-white">
-                      <Icon className="size-5" aria-hidden="true" />
+                    <span className="relative grid size-12 place-items-center text-white">
+                      <span aria-hidden="true" className="absolute inset-1.5 rotate-45 rounded-[2px] bg-crimson shadow-[inset_0_0_0_2px_var(--accent-crimson),inset_0_0_0_3px_var(--accent-gold)]" />
+                      <Icon className="relative size-5" aria-hidden="true" />
                     </span>
                     <h3 className="font-display text-lg font-bold text-ink">{g.title}</h3>
                     <p className="text-sm leading-relaxed text-ink-muted">{g.body}</p>
                     <Button
-                      variant="outline"
-                      className="mt-auto h-10 rounded-full border-ink/25 hover:border-crimson hover:bg-crimson hover:text-white"
+                      variant="kain"
+                      className="mt-auto h-10"
                       onClick={() => openModal(g.title, g.body, mode)}
                     >
                       {cta}
@@ -81,12 +85,13 @@ export function GetInvolvedFooter() {
       </div>
 
       <footer className="bg-ink text-white">
-        <SongketDivider className="border-t-0" />
+        <SongketDivider />
+        <PucukRebung down />
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-12 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
           <div className="space-y-4">
             <RantauLogo inverted />
             <p className="max-w-[44ch] text-sm leading-relaxed text-white/75">{about.summary}</p>
-            <p className="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-ink">
+            <p className="inline-block rounded-[3px] bg-gold px-3 py-1 text-xs font-bold text-ink">
               Demo content — fictional organisation
             </p>
           </div>

@@ -42,14 +42,14 @@ export function Navbar() {
           </nav>
           <div className="flex items-center gap-2">
             <Button
-              variant="outline"
+              variant="kain"
               size="lg"
-              className="hidden rounded-full border-ink/30 bg-white/60 px-4 sm:inline-flex"
+              className="hidden px-4 sm:inline-flex"
               onClick={() => openModal("Join Rantau UK", join.body, "member")}
             >
               Join Free
             </Button>
-            <Button asChild size="lg" className="rounded-full bg-crimson px-4 text-white hover:bg-crimson-dark">
+            <Button asChild variant="songket" size="lg" className="px-4">
               <a href="#festival">Get Tickets</a>
             </Button>
           </div>

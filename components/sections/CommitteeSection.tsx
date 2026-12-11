@@ -1,7 +1,9 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { SectionHeading } from "@/components/SectionHeading";
 import { content } from "@/lib/content";
+import { kain } from "@/lib/songket";
 
 const { committee } = content;
 
@@ -25,10 +27,9 @@ function initials(name: string) {
 export function CommitteeSection() {
   return (
     <section id="committee" aria-labelledby="committee-title" className="px-4 py-16 sm:px-8">
-      <p className="kicker">04 / National committee • Term {committee.term}</p>
-      <h2 id="committee-title" className="section-title mt-2">
+      <SectionHeading n="04" label={`National committee, term ${committee.term}`} id="committee-title">
         Led by volunteers from across Malaysia &amp; the UK.
-      </h2>
+      </SectionHeading>
       <p className="mt-3 max-w-[60ch] text-ink-muted">{committee.intro}</p>
 
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -36,27 +37,28 @@ export function CommitteeSection() {
           const [bg, fg] = tones[i];
           return (
             <li key={m.name}>
-              <Card className="h-full items-center text-center ring-subtle">
-                <CardContent className="flex h-full flex-col items-center gap-2 px-5">
-                  <Avatar className="size-20 ring-4 ring-gold ring-offset-2 ring-offset-white">
-                    <AvatarFallback
-                      className="font-display text-2xl font-bold"
-                      style={{
-                        backgroundColor: bg,
-                        color: fg,
-                        backgroundImage: `radial-gradient(circle at 30% 25%, rgba(255,255,255,.7) 0 18%, transparent 19%)`,
-                      }}
-                    >
-                      {initials(m.name)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <p className="mt-2 text-xs font-bold tracking-[0.1em] text-crimson uppercase">{m.role}</p>
+              <Card className={`h-full items-center text-center ${kain}`}>
+                <CardContent className="flex h-full flex-col items-center gap-2 px-5 pt-3">
+                  {/* portrait set in a songket lozenge */}
+                  <div className="relative grid size-24 place-items-center">
+                    <span aria-hidden="true" className="absolute inset-1 rotate-45 rounded-[3px] bg-gold" />
+                    <span aria-hidden="true" className="absolute inset-[9px] rotate-45 rounded-[2px] bg-white" />
+                    <Avatar className="relative size-14 rotate-45 overflow-hidden rounded-[3px] after:rounded-[3px]" style={{ backgroundColor: bg }}>
+                      <AvatarFallback
+                        className="-rotate-45 rounded-none bg-transparent font-display text-xl font-bold"
+                        style={{ color: fg }}
+                      >
+                        {initials(m.name)}
+                      </AvatarFallback>
+                    </Avatar>
+                  </div>
+                  <p className="mt-1 text-xs font-bold tracking-[0.08em] text-crimson uppercase">{m.role}</p>
                   <h3 className="font-display text-lg leading-tight font-bold text-ink">{m.name}</h3>
-                  <Badge variant="outline" className="h-6 rounded-full border-ink/20 bg-accent/60 px-2.5 text-ink">
+                  <Badge variant="outline" className="h-6 rounded-[3px] border-ink/20 bg-[#FBF6EC] px-2.5 text-ink">
                     {m.hometown} → {m.uk_base}
                   </Badge>
                   <p className="text-sm leading-relaxed text-ink-muted">{m.bio}</p>
-                  <p className="mt-auto pt-2 font-display text-ink italic">&ldquo;{m.quote}&rdquo;</p>
+                  <p className="mt-auto border-t border-dashed border-gold pt-3 font-display text-ink italic">&ldquo;{m.quote}&rdquo;</p>
                 </CardContent>
               </Card>
             </li>
