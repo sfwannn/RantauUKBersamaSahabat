@@ -120,20 +120,20 @@ export function FestivalSection() {
             {/* programme board */}
             <div className={cn(kain, "bg-white p-5 text-ink ring-0 sm:p-6")}>
               <h3 className="font-display text-2xl font-bold">Programme</h3>
-              <Tabs defaultValue={ev.programme[0].day} className="mt-4 gap-3">
+              <Tabs defaultValue="0" className="mt-4 gap-3">
                 <TabsList className="h-10 w-full rounded-[4px] bg-[#FBF6EC] p-1 ring-1 ring-ink/12 group-data-horizontal/tabs:h-10">
-                  {ev.programme.map((d) => (
+                  {ev.programme.map((d, i) => (
                     <TabsTrigger
                       key={d.day}
-                      value={d.day}
-                      className="rounded-[3px] text-ink data-active:bg-crimson data-active:text-white data-active:shadow-[inset_0_-3px_0_var(--accent-gold)]"
+                      value={String(i)}
+                      className="rounded-[3px] text-ink data-active:bg-crimson-dark data-active:text-white data-active:shadow-[inset_0_-3px_0_var(--accent-gold)]"
                     >
                       {d.day}
                     </TabsTrigger>
                   ))}
                 </TabsList>
-                {ev.programme.map((d) => (
-                  <TabsContent key={d.day} value={d.day}>
+                {ev.programme.map((d, i) => (
+                  <TabsContent key={d.day} value={String(i)}>
                     <ol className="relative ml-2 border-l-2 border-dotted border-gold">
                       {d.items.map((it) => (
                         <li key={it.time} className="relative grid grid-cols-[4rem_1fr] items-baseline gap-3 py-2.5 pl-5">

@@ -95,6 +95,19 @@
   section[id] {
     scroll-margin-top: 5.5rem;
   }
+  /* Every section below the hero (the hero has no id) skips style, layout and
+     paint until it nears the screen. The pattern-heavy cloths made the first
+     render slow on phones. "auto" remembers each section's real height once seen. */
+  section[id],
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1200px;
+  }
+  /* Set by the head script in layout.tsx once an in-page link is used. */
+  .cv-all section[id],
+  .cv-all footer {
+    content-visibility: visible;
+  }
   ::selection {
     background: var(--accent-gold);
     color: var(--ink-primary);

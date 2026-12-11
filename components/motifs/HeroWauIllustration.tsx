@@ -143,7 +143,7 @@ export function HeroWauIllustration({ caption }: { caption: { title: string; ite
             ...heroPhotos.map((p) => ({
               title: p.title,
               text: p.text,
-              node: <PhotoSlot photo={p} className="aspect-[3/2] w-full" sizes="(min-width: 1024px) 520px, 100vw" />,
+              node: <PhotoSlot photo={p} className="aspect-[3/2] w-full" sizes="(min-width: 1024px) 520px, calc(100vw - 120px)" />,
             })),
           ]}
         />

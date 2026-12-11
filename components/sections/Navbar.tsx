@@ -40,7 +40,7 @@ export function Navbar() {
       </div>
       <SongketDivider />
       <header
-        className={`sticky top-0 z-40 border-b border-subtle bg-page/90 backdrop-blur-md transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] focus-within:translate-y-0 motion-reduce:transition-none ${
+        className={`sticky top-0 z-40 border-b border-subtle bg-page transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] focus-within:translate-y-0 motion-reduce:transition-none ${
           tucked ? "-translate-y-full" : ""
         }`}
       >

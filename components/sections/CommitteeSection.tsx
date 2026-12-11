@@ -87,12 +87,12 @@ export function CommitteeSection() {
                             className="w-full px-4 py-4 text-center shadow-[inset_0_0_0_1px_rgba(232,184,58,0.85),inset_0_0_0_4px_var(--g),inset_0_0_0_5px_rgba(232,184,58,0.45)]"
                             style={{ backgroundColor: ground, ["--g" as string]: ground }}
                           >
-                            <p className="text-[0.7rem] font-bold tracking-[0.1em] text-[#F3CF6A] uppercase">{m.role}</p>
+                            <p className="text-[0.7rem] font-bold tracking-[0.1em] text-[#FFE7A8] uppercase">{m.role}</p>
                             <h3 className="mt-1 font-display text-xl leading-tight font-bold">{m.name}</h3>
-                            <p className="mt-1 text-xs text-white/80">
+                            <p className="mt-1 text-xs text-white/90">
                               {m.hometown} → {m.uk_base}
                             </p>
-                            <p className="mt-3 text-sm leading-relaxed text-white/85">{m.bio}</p>
+                            <p className="mt-3 text-sm leading-relaxed text-white/90">{m.bio}</p>
                             <p className="mt-3 border-t border-dashed border-[#E8B83A]/60 pt-3 font-display text-base leading-snug italic">
                               &ldquo;{m.quote}&rdquo;
                             </p>

@@ -60,7 +60,8 @@ export function AboutSection() {
           </div>
         </div>
 
-        <Tabs value={active} onValueChange={setActive} className="gap-0" data-reveal="right">
+        {/* Tab values are indexes: chapter names have spaces and "&", which make invalid element ids. */}
+        <Tabs value={String(activeIndex)} onValueChange={(v) => setActive(about.chapters[Number(v)])} className="gap-0" data-reveal="right">
           <p className="font-display text-lg text-ink-muted italic">Pick a spool: {about.chapters.length} regional chapters</p>
           {/* spool rack */}
           <div className="relative mt-4">
@@ -71,7 +72,7 @@ export function AboutSection() {
               {about.chapters.map((c, i) => (
                 <TabsTrigger
                   key={c}
-                  value={c}
+                  value={String(i)}
                   className="group h-auto flex-col gap-1 rounded-[3px] border-0 bg-transparent px-1 pt-2 pb-3 text-ink shadow-none data-active:bg-transparent data-active:shadow-none max-sm:min-w-20"
                 >
                   <Spool
@@ -87,10 +88,10 @@ export function AboutSection() {
             <div aria-hidden="true" className="absolute inset-x-0 top-[38px] h-2.5 rounded-full bg-linear-to-b from-[#B88B5E] to-[#5C4535] max-sm:hidden" />
           </div>
 
-          {about.chapters.map((c) => {
+          {about.chapters.map((c, i) => {
             const d = chapterDetails[c];
             return (
-              <TabsContent key={c} value={c} className="mt-4">
+              <TabsContent key={c} value={String(i)} className="mt-4">
                 {/* the thread runs down from the chosen spool into its swatch */}
                 <div className={cn(kain, "group overflow-hidden bg-white animate-in fade-in-0 slide-in-from-top-1 duration-300")}>
                   <div
@@ -102,7 +103,7 @@ export function AboutSection() {
                         "repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 2px, transparent 2px 7px), repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 4px)",
                     }}
                   />
-                  <PhotoSlot photo={chapterPhotos[about.chapters.indexOf(c)]} className="aspect-[16/7]" sizes="(min-width: 1024px) 600px, 100vw" />
+                  <PhotoSlot photo={chapterPhotos[i]} className="aspect-[16/7]" sizes="(min-width: 1024px) 600px, 100vw" />
                   <div className="space-y-5 p-6">
                     <div className="flex items-end justify-between gap-4">
                       <div>
