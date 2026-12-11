@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Let the dev server answer through VS Code port forwarding (dev tunnels).
+  allowedDevOrigins: ["**.devtunnels.ms"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
