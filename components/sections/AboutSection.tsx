@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SectionHeading } from "@/components/SectionHeading";
-import { songketFieldBackground } from "@/components/motifs/SongketDivider";
+import { Hoop, Spool } from "@/components/motifs/Craft";
 import { UKChapterMap } from "@/components/motifs/UKChapterMap";
 import { chapterDetails } from "@/data/chapters";
 import { content } from "@/lib/content";
@@ -15,8 +14,12 @@ import { cn } from "@/lib/utils";
 
 const { about } = content;
 
+// One thread colour per chapter spool.
+const threads = ["#E04462", "#334854", "#F9C535", "#7A1F3D", "#3F7F8C", "#5B3E8A", "#2F7A55"];
+
 export function AboutSection() {
   const [active, setActive] = useState(about.chapters[0]);
+  const activeIndex = about.chapters.indexOf(active);
 
   return (
     <section id="about" aria-labelledby="about-title" className="px-4 py-16 sm:px-8">
@@ -24,50 +27,81 @@ export function AboutSection() {
         A nationwide kampung across Britain.
       </SectionHeading>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-2">
-        <div className="space-y-6">
-          <blockquote className="flex overflow-hidden rounded-[4px] bg-white/85 ring-1 ring-ink/12">
-            <span
-              aria-hidden="true"
-              className="w-3 shrink-0"
-              style={{ backgroundImage: songketFieldBackground, backgroundSize: "24px 24px", backgroundPosition: "center" }}
-            />
-            <p className="p-5 font-display text-lg leading-relaxed text-ink italic">{about.name_meaning}</p>
-          </blockquote>
-          <p className="max-w-[62ch] leading-relaxed text-ink-muted">{about.description}</p>
-          <div className={cn(kain, "grid items-center gap-4 bg-[#FBF6EC] p-4 shadow-[inset_0_0_0_3px_#FBF6EC,inset_0_0_0_4px_rgba(201,151,28,0.5)] sm:grid-cols-[auto_1fr]")}>
-            <UKChapterMap active={active} onSelect={setActive} />
-            <div className="text-sm leading-relaxed text-ink-muted">
-              <p className="font-display text-lg font-bold text-ink">{about.chapters.length} chapters, one network</p>
-              <p className="mt-1">
-                {about.full_name}. Based in {about.based_in}. Pick a pin or a tab to explore a chapter.
-              </p>
-            </div>
+      <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.15fr]">
+        <div className="space-y-8">
+          {/* hang tag on a thread */}
+          <div className="relative pl-6">
+            <svg aria-hidden="true" viewBox="0 0 40 60" className="absolute top-2 -left-1 h-14 w-9">
+              <path d="M30 26C10 24 4 6 18 4s14 18 2 30" fill="none" stroke="#C9971C" strokeWidth="1.6" />
+            </svg>
+            <figure
+              className="relative bg-white py-5 pr-6 pl-12 shadow-[0_12px_24px_-16px_rgba(51,72,84,0.55)] [clip-path:polygon(28px_0,100%_0,100%_100%,28px_100%,0_calc(100%-28px),0_28px)]"
+            >
+              <span aria-hidden="true" className="absolute top-1/2 left-4 size-3.5 -translate-y-1/2 rounded-full bg-page ring-2 ring-gold" />
+              <figcaption className="font-display text-sm text-ink-muted italic" lang="ms">
+                merantau (v.)
+              </figcaption>
+              <blockquote className="mt-1 font-display text-lg leading-relaxed text-ink">{about.name_meaning}</blockquote>
+            </figure>
+          </div>
+
+          <p className="max-w-[60ch] leading-relaxed text-ink-muted">{about.description}</p>
+
+          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+            <Hoop className="w-56 shrink-0 sm:w-64">
+              <UKChapterMap active={active} onSelect={setActive} className="h-[82%] w-auto" />
+            </Hoop>
+            <p className="max-w-[28ch] text-center text-sm leading-relaxed text-ink-muted sm:text-left">
+              <span className="block font-display text-lg font-bold text-ink">Stitched across Britain</span>
+              {about.full_name}. Based in {about.based_in}.
+            </p>
           </div>
         </div>
 
-        <Tabs value={active} onValueChange={setActive} className="gap-4">
-          <TabsList
-            aria-label="Regional chapters"
-            className="h-auto w-full flex-wrap justify-start gap-1.5 bg-transparent p-0 group-data-horizontal/tabs:h-auto"
-          >
-            {about.chapters.map((c) => (
-              <TabsTrigger
-                key={c}
-                value={c}
-                className="h-9 flex-none rounded-[3px] border-ink/20 bg-white/75 px-3.5 text-ink shadow-none data-active:border-crimson data-active:bg-crimson data-active:text-white data-active:shadow-[inset_0_-3px_0_var(--accent-gold)]"
-              >
-                {c}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+        <Tabs value={active} onValueChange={setActive} className="gap-0">
+          <p className="font-display text-lg text-ink-muted italic">Pick a spool: {about.chapters.length} regional chapters</p>
+          {/* spool rack */}
+          <div className="relative mt-4">
+            <TabsList
+              aria-label="Regional chapters"
+              className="relative z-10 grid h-auto w-full grid-cols-7 items-end gap-1 bg-transparent p-0 group-data-horizontal/tabs:h-auto max-sm:flex max-sm:overflow-x-auto"
+            >
+              {about.chapters.map((c, i) => (
+                <TabsTrigger
+                  key={c}
+                  value={c}
+                  className="group h-auto flex-col gap-1 rounded-[3px] border-0 bg-transparent px-1 pt-2 pb-3 text-ink shadow-none data-active:bg-transparent data-active:shadow-none max-sm:min-w-20"
+                >
+                  <Spool
+                    color={threads[i]}
+                    className="size-auto h-16 w-12 transition-transform duration-300 group-data-[state=active]:-translate-y-2 group-data-[state=active]:drop-shadow-[0_8px_6px_rgba(0,0,0,0.25)]"
+                  />
+                  <span className="text-[0.7rem] leading-tight font-semibold whitespace-normal group-data-[state=active]:text-crimson">
+                    {c}
+                  </span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <div aria-hidden="true" className="absolute inset-x-0 top-[38px] h-2.5 rounded-full bg-linear-to-b from-[#B88B5E] to-[#5C4535] max-sm:hidden" />
+          </div>
+
           {about.chapters.map((c) => {
             const d = chapterDetails[c];
             return (
-              <TabsContent key={c} value={c}>
-                <Card className={`gap-0 py-0 animate-in fade-in-0 duration-300 ${kain}`}>
-                  <CardContent className="space-y-5 p-6">
-                    <div className="flex items-end justify-between gap-4 border-b border-dashed border-gold pb-4">
+              <TabsContent key={c} value={c} className="mt-4">
+                {/* the thread runs down from the chosen spool into its swatch */}
+                <div className={cn(kain, "overflow-hidden bg-white animate-in fade-in-0 slide-in-from-top-1 duration-300")}>
+                  <div
+                    aria-hidden="true"
+                    className="h-4"
+                    style={{
+                      backgroundColor: threads[activeIndex],
+                      backgroundImage:
+                        "repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 2px, transparent 2px 7px), repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 4px)",
+                    }}
+                  />
+                  <div className="space-y-5 p-6">
+                    <div className="flex items-end justify-between gap-4">
                       <div>
                         <p className="font-display text-sm text-ink-muted italic">Regional chapter</p>
                         <h3 className="font-display text-3xl font-bold text-ink">{c}</h3>
@@ -91,10 +125,10 @@ export function AboutSection() {
                         ))}
                       </ul>
                     </div>
-                    <p className="font-display text-lg leading-relaxed text-ink">{d.highlight}</p>
+                    <p className="border-t border-dashed border-gold pt-4 font-display text-lg leading-relaxed text-ink">{d.highlight}</p>
                     <p className="text-sm leading-relaxed text-ink-muted">{d.context}</p>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               </TabsContent>
             );
           })}

@@ -7,16 +7,20 @@ const GB =
 export function UKChapterMap({
   active,
   onSelect,
+  className = "mx-auto block h-60 w-auto max-w-full",
 }: {
   active: string;
   onSelect?: (chapter: string) => void;
+  className?: string;
 }) {
   const entries = Object.entries(chapterDetails);
   const hub = chapterDetails["London & South East"].pin;
 
   return (
-    <svg viewBox="40 0 170 310" className="mx-auto block h-60 w-auto max-w-full" role="img" aria-label={`Stylised map of Great Britain with 7 chapter pins. Selected: ${active}.`}>
-      <path d={GB} fill="#F3E7CF" stroke="#334854" strokeWidth="1.8" strokeLinejoin="round" />
+    <svg viewBox="40 0 170 310" className={className} role="img" aria-label={`Stylised map of Great Britain with 7 chapter pins. Selected: ${active}.`}>
+      <path d={GB} fill="#F6EBD3" />
+      {/* running stitch outline, as if embroidered */}
+      <path d={GB} fill="none" stroke="#334854" strokeWidth="2" strokeDasharray="5 3" strokeLinecap="round" strokeLinejoin="round" />
       {/* network lines out from London */}
       {entries.map(([name, d]) =>
         name === "London & South East" ? null : (

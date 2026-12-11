@@ -64,6 +64,42 @@ const pucukRebung = svg(
    <path d='M12 10.6L13.8 13.3L12 16L10.2 13.3Z' fill='#E04462'/>`
 );
 
+/** Pucuk rebung turned sideways, pointing right. 16x24. */
+const pucukRebungSide = svg(
+  16,
+  24,
+  `<path d='M0 0L16 12L0 24Z' fill='url(#g)'/>
+   <path d='M0 5.5L8.8 12L0 18.5Z' fill='#334854'/>
+   <path d='M2.8 12L5.4 10.2L8 12L5.4 13.8Z' fill='#E04462'/>`
+);
+
+/** Vertical column of pucuk rebung. `flip` points them left. */
+export function PucukRebungColumn({ className, flip = false }: { className?: string; flip?: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("w-4", flip && "-scale-x-100", className)}
+      style={{ backgroundImage: pucukRebungSide, backgroundSize: "16px 24px", backgroundRepeat: "repeat-y", backgroundPosition: "center" }}
+    />
+  );
+}
+
+/** Rambu: the loose fringe at the end of a woven cloth. */
+export function Rambu({ className, color = "#334854" }: { className?: string; color?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("h-6 w-full", className)}
+      style={{
+        backgroundImage: `radial-gradient(circle at 3px 3px, ${color} 2.2px, transparent 2.6px), repeating-linear-gradient(90deg, ${color} 0 1.5px, transparent 1.5px 6px)`,
+        backgroundSize: "6px 6px, 6px 100%",
+        backgroundRepeat: "repeat-x, repeat-x",
+        maskImage: "linear-gradient(#000 55%, transparent)",
+      }}
+    />
+  );
+}
+
 /** Full-width woven songket band. */
 export function SongketDivider({ className }: { className?: string }) {
   return (

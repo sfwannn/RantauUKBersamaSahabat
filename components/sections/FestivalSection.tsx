@@ -2,18 +2,17 @@
 
 import type { ComponentType } from "react";
 import { CalendarDays, Clock, MapPin, MessagesSquare, MicVocal, Moon, UtensilsCrossed } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useActionModal, type ModalMode } from "@/components/ActionModal";
+import { Awning, StringLights } from "@/components/motifs/Craft";
 import { mapZones, RiversideMapIllustration } from "@/components/motifs/RiversideMapIllustration";
 import { WauKiteShape } from "@/components/motifs/WauKite";
 import { PucukRebung, SongketDivider, weaveBackground } from "@/components/motifs/SongketDivider";
 import { SectionHeading } from "@/components/SectionHeading";
-import { kain } from "@/lib/songket";
 import { content } from "@/lib/content";
+import { kain } from "@/lib/songket";
+import { cn } from "@/lib/utils";
 
 const ev = content.flagship_event;
 
@@ -26,6 +25,13 @@ function WauIcon({ className }: { className?: string }) {
 }
 
 const zoneIcons: ComponentType<{ className?: string }>[] = [UtensilsCrossed, MicVocal, WauIcon, MessagesSquare, Moon];
+const awnings: [string, string][] = [
+  ["#E04462", "#FFFDF6"],
+  ["#F9C535", "#334854"],
+  ["#3F7F8C", "#FFFDF6"],
+  ["#FFFDF6", "#E04462"],
+  ["#C4314E", "#F9C535"],
+];
 
 const ctaModal: { mode: ModalMode; title: string; description: string }[] = [
   { mode: "tickets", title: "Get early-bird tickets", description: `${ev.name}, ${ev.dates.display}. ${ev.venue}.` },
@@ -38,82 +44,73 @@ export function FestivalSection() {
 
   return (
     <section id="festival" aria-labelledby="festival-title" className="px-4 py-16 sm:px-8">
-      {/* Kepala kain: the head panel of the sarong, woven gold on navy silk. */}
+      {/* Pasar malam: the field after dark, under string lights. */}
       <div
         className="relative overflow-hidden rounded-[6px] bg-ink text-white ring-2 ring-ink"
-        style={{ backgroundImage: weaveBackground, backgroundSize: "18px 18px" }}
+        style={{ backgroundImage: `radial-gradient(ellipse at 50% -10%, rgba(249,197,53,0.18), transparent 55%), ${weaveBackground}`, backgroundSize: "auto, 18px 18px" }}
       >
         <SongketDivider />
-        <PucukRebung down />
-        <div className="px-5 pt-8 pb-10 sm:px-10 sm:pt-10 sm:pb-12">
-        <SectionHeading
-          n="05"
-          label={`Flagship event, ${ev.edition}`}
-          id="festival-title"
-          dark
-          titleClassName="text-5xl font-extrabold sm:text-6xl"
-        >
-          {ev.name}
-        </SectionHeading>
-        <p className="mt-3 font-display text-xl text-white/90 italic">{ev.tagline}</p>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {[
-            { Icon: CalendarDays, text: ev.dates.display },
-            { Icon: Clock, text: `${ev.hours} (${ev.dates.timezone})` },
-            { Icon: MapPin, text: ev.venue },
-          ].map(({ Icon, text }) => (
-            <li key={text}>
-              <Badge variant="outline" className="h-8 gap-1.5 rounded-[3px] border-white/25 bg-ink/60 px-3 text-sm text-white shadow-[inset_0_-2px_0_var(--accent-gold)]">
-                <Icon className="text-gold" aria-hidden="true" />
-                {text}
-              </Badge>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 max-w-[68ch] leading-relaxed text-white/80">{ev.description}</p>
+        <StringLights className="-mt-1" />
 
-        <div className="mt-8">
-          <h3 className="text-sm font-semibold text-gold">Festival Rantau 2026 in numbers</h3>
-          <dl className="mt-3 grid grid-cols-2 overflow-hidden rounded-[4px] border border-gold/40 bg-ink/50 md:grid-cols-4">
+        <div className="px-5 pt-4 pb-10 sm:px-10 sm:pb-12">
+          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+            <div>
+              <SectionHeading n="05" label={`Flagship event, ${ev.edition}`} id="festival-title" dark titleClassName="text-5xl font-extrabold text-gold sm:text-7xl">
+                {ev.name}
+              </SectionHeading>
+              <p className="mt-3 font-display text-2xl text-white italic">{ev.tagline}</p>
+            </div>
+            <ul className="space-y-2">
+              {[
+                { Icon: CalendarDays, text: ev.dates.display },
+                { Icon: Clock, text: `${ev.hours} (${ev.dates.timezone})` },
+                { Icon: MapPin, text: ev.venue },
+              ].map(({ Icon, text }) => (
+                <li key={text} className="flex items-center gap-3 border-b border-dashed border-gold/40 pb-2 text-white/90">
+                  <Icon className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-6 max-w-[68ch] leading-relaxed text-white/80">{ev.description}</p>
+
+          {/* last year, chalked on the gate board */}
+          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
             {ev.last_year.map((s) => (
-              <div key={s.label} className="flex flex-col border-gold/25 p-4 not-last:border-r max-md:nth-[2]:border-r-0 max-md:nth-[-n+2]:border-b">
-                <dt className="text-sm text-white/75">{s.label}</dt>
-                <dd className="order-first font-display text-3xl font-bold text-gold">{s.value}</dd>
+              <div key={s.label} className="flex flex-col">
+                <dt className="text-sm text-white/70">{s.label}</dt>
+                <dd className="order-first font-display text-4xl font-bold text-gold">{s.value}</dd>
               </div>
             ))}
           </dl>
-        </div>
 
-        <h3 className="mt-10 font-display text-xl font-bold">Festival zones</h3>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {ev.highlights.map((h, i) => {
-            const Icon = zoneIcons[i];
-            return (
-              <li key={h.title}>
-                <Card className={`h-full gap-2 px-0 ${kain} ring-0`}>
-                  <CardContent className="space-y-2 px-4">
-                    <span className="relative grid size-11 place-items-center text-crimson">
-                      <span aria-hidden="true" className="absolute inset-1.5 rotate-45 rounded-[2px] bg-accent ring-1 ring-gold" />
-                      <Icon className="relative size-5" />
-                    </span>
-                    <h4 className="font-display text-base leading-snug font-bold text-ink" lang="ms">
+          {/* zones as stalls along Jalan Makan */}
+          <h3 className="mt-12 font-display text-2xl font-bold">Walk the stalls</h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {ev.highlights.map((h, i) => {
+              const Icon = zoneIcons[i];
+              return (
+                <li key={h.title} className="flex flex-col">
+                  <Awning a={awnings[i][0]} b={awnings[i][1]} />
+                  <div className="flex flex-1 flex-col gap-2 rounded-b-[3px] bg-[#FFFDF6] px-4 pt-3 pb-5 text-ink">
+                    <Icon className="size-6 text-crimson" />
+                    <h4 className="font-display text-lg leading-snug font-bold" lang="ms">
                       {h.title}
                     </h4>
                     <p className="text-sm leading-relaxed text-ink-muted">{h.body}</p>
-                  </CardContent>
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
+                  </div>
+                  <span aria-hidden="true" className="mx-3 h-3 bg-linear-to-b from-[#8A6A4F] to-[#5C4535]" />
+                </li>
+              );
+            })}
+          </ul>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          <Card className={`gap-3 text-ink ${kain} ring-0`}>
-            <CardHeader>
-              <CardTitle className="font-display text-xl font-bold">Schedule</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Tabs defaultValue={ev.programme[0].day} className="gap-3">
+          <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+            {/* programme board */}
+            <div className={cn(kain, "bg-white p-5 text-ink ring-0 sm:p-6")}>
+              <h3 className="font-display text-2xl font-bold">Programme</h3>
+              <Tabs defaultValue={ev.programme[0].day} className="mt-4 gap-3">
                 <TabsList className="h-10 w-full rounded-[4px] bg-[#FBF6EC] p-1 ring-1 ring-ink/12 group-data-horizontal/tabs:h-10">
                   {ev.programme.map((d) => (
                     <TabsTrigger
@@ -127,63 +124,66 @@ export function FestivalSection() {
                 </TabsList>
                 {ev.programme.map((d) => (
                   <TabsContent key={d.day} value={d.day}>
-                    <ol className="divide-y divide-subtle">
+                    <ol className="relative ml-2 border-l-2 border-dotted border-gold">
                       {d.items.map((it) => (
-                        <li key={it.time} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-3 py-3">
+                        <li key={it.time} className="relative grid grid-cols-[4rem_1fr] items-baseline gap-3 py-2.5 pl-5">
+                          <span aria-hidden="true" className="absolute top-1/2 -left-[6px] size-2.5 -translate-y-1/2 rotate-45 bg-crimson" />
                           <time className="font-display text-lg font-bold text-crimson tabular-nums">{it.time}</time>
                           <span className="text-sm text-ink">{it.title}</span>
                         </li>
                       ))}
                     </ol>
-                    <p className="mt-2 text-xs text-ink-muted">All times UK ({ev.dates.timezone}).</p>
+                    <p className="mt-3 text-xs text-ink-muted">All times UK ({ev.dates.timezone}).</p>
                   </TabsContent>
                 ))}
               </Tabs>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card id="tickets" className={`gap-3 text-ink ${kain} ring-0`}>
-            <CardHeader>
-              <CardTitle className="font-display text-xl font-bold">Venue &amp; tickets</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="overflow-hidden rounded-[3px] border-2 border-ink shadow-[0_0_0_3px_#fff,0_0_0_4px_var(--accent-gold)]">
-                <RiversideMapIllustration />
+            <div id="tickets" className="space-y-6">
+              <div className={cn(kain, "bg-white p-4 text-ink ring-0")}>
+                <div className="overflow-hidden rounded-[3px] border-2 border-ink">
+                  <RiversideMapIllustration />
+                </div>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted" aria-label="Map key">
+                  {mapZones.map((z) => (
+                    <li key={z.name} className="flex items-center gap-1.5">
+                      <span className="size-2.5 rotate-45 ring-1 ring-ink/30" style={{ background: z.color }} />
+                      {z.name}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted" aria-label="Map key">
-                {mapZones.map((z) => (
-                  <li key={z.name} className="flex items-center gap-1.5">
-                    <span className="size-2.5 rotate-45 ring-1 ring-ink/30" style={{ background: z.color }} />
-                    {z.name}
+              {/* tickets as price tags */}
+              <ul className="grid grid-cols-2 gap-3" aria-label="Tickets">
+                {ev.tickets.map((t, i) => (
+                  <li
+                    key={t.type}
+                    className={`relative bg-[#FFFDF6] py-3 pr-3 pl-9 text-ink [clip-path:polygon(22px_0,100%_0,100%_100%,22px_100%,0_50%)] ${
+                      i % 2 ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"
+                    }`}
+                  >
+                    <span aria-hidden="true" className="absolute top-1/2 left-3 size-2.5 -translate-y-1/2 rounded-full bg-ink ring-2 ring-gold" />
+                    <span className="block font-display text-3xl leading-none font-extrabold text-crimson">{t.price}</span>
+                    <span className="mt-1 block text-xs leading-snug font-medium">{t.type}</span>
                   </li>
                 ))}
               </ul>
-              <Separator />
-              <ul className="divide-y divide-subtle">
-                {ev.tickets.map((t) => (
-                  <li key={t.type} className="flex items-baseline justify-between gap-4 py-2.5">
-                    <span className="text-sm">{t.type}</span>
-                    <span className="font-display text-xl font-bold">{t.price}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </div>
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          {ev.ctas.map((c, i) => (
-            <Button
-              key={c.label}
-              size="lg"
-              variant={i === 0 ? "songket" : "kainDark"}
-              className="h-12 px-6 text-base"
-              onClick={() => openModal(ctaModal[i].title, ctaModal[i].description, ctaModal[i].mode)}
-            >
-              {c.label}
-            </Button>
-          ))}
-        </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            {ev.ctas.map((c, i) => (
+              <Button
+                key={c.label}
+                size="lg"
+                variant={i === 0 ? "songket" : "kainDark"}
+                className="h-12 px-6 text-base"
+                onClick={() => openModal(ctaModal[i].title, ctaModal[i].description, ctaModal[i].mode)}
+              >
+                {c.label}
+              </Button>
+            ))}
+          </div>
         </div>
         <PucukRebung />
         <SongketDivider />

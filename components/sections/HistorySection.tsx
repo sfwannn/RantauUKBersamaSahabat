@@ -1,73 +1,95 @@
-import { Card, CardContent } from "@/components/ui/card";
+"use client";
+
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HistoryVignette } from "@/components/motifs/HistoryVignette";
-import { SongketDivider } from "@/components/motifs/SongketDivider";
+import { SongketDivider, songketFieldBackground } from "@/components/motifs/SongketDivider";
 import { content } from "@/lib/content";
-import { kain } from "@/lib/songket";
 
 const { history } = content;
-type Milestone = (typeof history.milestones)[number];
+const CLOTH =
+  "repeating-linear-gradient(0deg, rgba(51,72,84,0.018) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(51,72,84,0.018) 0 1px, transparent 1px 5px)";
 
-function MilestoneCard({ m, i }: { m: Milestone; i: number }) {
+function WeftStripe() {
   return (
-    <li>
-      <Card className={`h-full gap-0 py-0 ${kain}`}>
-        <div className="relative m-[5px] mb-0 overflow-hidden rounded-[2px] border-b border-gold/60">
-          <HistoryVignette year={m.year} label={`Illustration: ${m.image_prompt.split(",")[0]}`} />
-          {/* year tag cut like a ribbon end */}
-          <span
-            className={`absolute top-3 left-0 py-0.5 pr-4 pl-3 font-display text-sm font-bold [clip-path:polygon(0_0,100%_0,calc(100%-8px)_50%,100%_100%,0_100%)] ${
-              i % 2 ? "bg-gold text-ink" : "bg-crimson text-white"
-            }`}
-          >
-            {m.year}
-          </span>
-        </div>
-        <CardContent className="flex flex-1 flex-col gap-2 p-4">
-          <h3 className="font-display text-lg leading-snug font-bold text-ink">{m.title}</h3>
-          <p className="text-sm leading-relaxed text-ink-muted">{m.body}</p>
-          <p className="mt-auto pt-2 font-display text-xs text-ink-muted/80 italic">
-            From the Rantau archive, {m.year} (illustration)
-          </p>
-        </CardContent>
-      </Card>
-    </li>
+    <span
+      aria-hidden="true"
+      className="w-2.5 shrink-0 self-stretch"
+      style={{ backgroundImage: songketFieldBackground, backgroundSize: "24px 24px", backgroundPosition: "center" }}
+    />
   );
 }
 
 export function HistorySection() {
-  const firstRow = history.milestones.slice(0, 4);
-  const secondRow = history.milestones.slice(4);
+  const strip = useRef<HTMLDivElement>(null);
+  const move = (dir: 1 | -1) => strip.current?.scrollBy({ left: dir * 360, behavior: "smooth" });
 
   return (
-    <section id="history" aria-labelledby="history-title" className="px-4 py-16 sm:px-8">
-      <SectionHeading n="02" label="History" id="history-title" titleClassName="max-w-[24ch]">
-        {history.intro}
-      </SectionHeading>
-
-      <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {firstRow.map((m, i) => (
-          <MilestoneCard key={m.year} m={m} i={i} />
-        ))}
-      </ol>
-
-      {/* the weft thread that ties the years together */}
-      <div aria-hidden="true" className="relative my-6">
-        <SongketDivider className="rounded-[2px]" />
-        <div className="absolute inset-0 hidden grid-cols-4 lg:grid">
-          {firstRow.map((m) => (
-            <span key={m.year} className="grid place-items-center">
-              <span className="size-5 rotate-45 bg-white shadow-[inset_0_0_0_2px_var(--ink-primary),inset_0_0_0_5px_#fff,inset_0_0_0_10px_var(--accent-crimson)]" />
-            </span>
-          ))}
+    <section id="history" aria-labelledby="history-title" className="py-16">
+      <div className="flex flex-wrap items-end justify-between gap-6 px-4 sm:px-8">
+        <SectionHeading n="02" label="History" id="history-title" titleClassName="max-w-[24ch]">
+          {history.intro}
+        </SectionHeading>
+        <div className="flex gap-2">
+          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(-1)} aria-label="Unroll to earlier years">
+            <ChevronLeft />
+          </Button>
+          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(1)} aria-label="Unroll to later years">
+            <ChevronRight />
+          </Button>
         </div>
       </div>
 
-      <ol start={5} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {secondRow.map((m, i) => (
-          <MilestoneCard key={m.year} m={m} i={i + 4} />
-        ))}
-      </ol>
+      {/* One long cloth, unrolling sideways from a wooden roller. */}
+      <div className="relative mt-10 pl-4 sm:pl-8">
+        <span
+          aria-hidden="true"
+          className="absolute top-[-10px] bottom-[-10px] left-1 z-10 w-6 rounded-full shadow-[6px_0_10px_-4px_rgba(0,0,0,0.4)] sm:left-5"
+          style={{ background: "linear-gradient(90deg,#5C4535,#B88B5E 45%,#8A6A4F)" }}
+        />
+        <div
+          ref={strip}
+          tabIndex={0}
+          role="region"
+          aria-label="History timeline. Scroll sideways to unroll the years."
+          className="snap-x snap-mandatory overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson [scrollbar-color:var(--accent-gold)_transparent]"
+        >
+          <div className="w-max bg-[#FFFDF6] shadow-[0_24px_40px_-30px_rgba(51,72,84,0.6)]" style={{ backgroundImage: CLOTH }}>
+            <SongketDivider />
+            <ol className="flex">
+              {history.milestones.map((m, i) => (
+                <li key={m.year} className="flex snap-start">
+                  <article className="flex w-[290px] flex-col gap-3 px-6 pt-6 pb-7 sm:w-[330px]">
+                    <div className="flex items-center gap-3">
+                      <span aria-hidden="true" className={`size-3 rotate-45 ${i % 2 ? "bg-gold" : "bg-crimson"}`} />
+                      <span className="font-display text-5xl leading-none font-extrabold text-ink">{m.year}</span>
+                    </div>
+                    <div className="overflow-hidden rounded-[2px] border-2 border-ink shadow-[0_0_0_3px_#FFFDF6,0_0_0_4px_rgba(201,151,28,0.7)]">
+                      <HistoryVignette year={m.year} label={`Illustration: ${m.image_prompt.split(",")[0]}`} />
+                    </div>
+                    <h3 className="mt-1 font-display text-xl leading-snug font-bold text-ink">{m.title}</h3>
+                    <p className="text-sm leading-relaxed text-ink-muted">{m.body}</p>
+                    <p className="mt-auto pt-2 font-display text-xs text-ink-muted/80 italic">From the Rantau archive (illustration)</p>
+                  </article>
+                  <WeftStripe />
+                </li>
+              ))}
+              <li className="flex snap-start">
+                <div className="flex w-[260px] flex-col justify-center gap-3 px-8 py-10">
+                  <p className="font-display text-2xl leading-snug font-bold text-ink">The cloth is still on the loom.</p>
+                  <a href="#festival" className="font-semibold text-crimson underline decoration-gold decoration-2 underline-offset-4">
+                    Next: Festival Rantau 2027
+                  </a>
+                </div>
+              </li>
+            </ol>
+            <SongketDivider />
+          </div>
+        </div>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-page to-transparent" />
+      </div>
     </section>
   );
 }
