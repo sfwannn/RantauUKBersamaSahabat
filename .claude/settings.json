@@ -5,10 +5,27 @@
     },
     "claude-plugins-official": {
       "source": { "source": "github", "repo": "anthropics/claude-plugins-official" }
+    },
+    "designlang": {
+      "source": { "source": "github", "repo": "Manavarya09/design-extract" }
     }
   },
   "enabledPlugins": {
     "superpowers@superpowers-marketplace": true,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "designlang@designlang": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ \"$CLAUDE_CODE_REMOTE\" = \"true\" ]; then npm i -g designlang >/dev/null 2>&1 && designlang install-browser --with-deps >/dev/null 2>&1 || true; fi",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
   }
 }
