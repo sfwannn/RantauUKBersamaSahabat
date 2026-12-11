@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HistoryVignette } from "@/components/motifs/HistoryVignette";
 import { SongketDivider, songketFieldBackground } from "@/components/motifs/SongketDivider";
 import { content } from "@/lib/content";
+import { useEdgeRoll } from "@/lib/useEdgeRoll";
 
 const { history } = content;
 const CLOTH =
@@ -23,86 +22,15 @@ function WeftStripe() {
 }
 
 export function HistorySection() {
-  const strip = useRef<HTMLDivElement>(null);
-  const move = (dir: 1 | -1) => strip.current?.scrollBy({ left: dir * 360, behavior: "smooth" });
-
-  // Edge autoscroll: resting the mouse near either end unrolls the cloth that way,
-  // slowly at the start of the zone and faster towards the very edge.
-  const speed = useRef(0);
-  const frame = useRef(0);
-  const [edge, setEdge] = useState<-1 | 0 | 1>(0);
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
-
-  const roll = () => {
-    const el = strip.current;
-    if (!el || speed.current === 0) {
-      frame.current = 0;
-      return;
-    }
-    el.scrollLeft += speed.current;
-    const atEnd = speed.current > 0 ? el.scrollLeft >= el.scrollWidth - el.clientWidth - 1 : el.scrollLeft <= 0;
-    if (atEnd) {
-      setSpeed(0);
-      frame.current = 0;
-      return;
-    }
-    frame.current = requestAnimationFrame(roll);
-  };
-
-  // After rolling, glide on to the next year in the same direction, then turn
-  // snapping back on (turning it on mid-card would yank the strip backwards).
-  const settle = (dir: number) => {
-    const el = strip.current;
-    if (!el) return;
-    const base = el.getBoundingClientRect().left - el.scrollLeft;
-    const starts = Array.from(el.querySelectorAll("ol > li"), (li) => li.getBoundingClientRect().left - base);
-    const target = dir > 0 ? starts.find((x) => x > el.scrollLeft + 1) : starts.reverse().find((x) => x < el.scrollLeft - 1);
-    el.scrollTo({ left: target ?? el.scrollLeft, behavior: "smooth" });
-    window.setTimeout(() => {
-      if (speed.current === 0) el.style.scrollSnapType = "";
-    }, 700);
-  };
-
-  const setSpeed = (s: number) => {
-    const was = speed.current;
-    speed.current = s;
-    setEdge(s > 0 ? 1 : s < 0 ? -1 : 0);
-    if (s) {
-      // mandatory snapping fights a continuous scroll
-      if (strip.current) strip.current.style.scrollSnapType = "none";
-      if (!frame.current) frame.current = requestAnimationFrame(roll);
-    } else if (was) {
-      settle(was);
-    }
-  };
-
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const zone = Math.min(180, r.width * 0.22);
-    const x = e.clientX - r.left;
-    let t = x > r.width - zone ? (x - (r.width - zone)) / zone : x < zone ? -(zone - x) / zone : 0;
-    // nothing left to unroll that way
-    if ((t < 0 && el.scrollLeft <= 0) || (t > 0 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 1)) t = 0;
-    setSpeed(t * Math.abs(t) * 9);
-  };
+  // Edge autoscroll: resting the mouse near either end slides the strip that way.
+  const { ref: strip, edge, handlers } = useEdgeRoll("ol > li");
 
   return (
     <section id="history" aria-labelledby="history-title" className="py-16">
-      <div className="flex flex-wrap items-end justify-between gap-6 px-4 sm:px-8">
+      <div className="px-4 sm:px-8">
         <SectionHeading n="02" label="History" id="history-title" titleClassName="max-w-[24ch]">
           {history.intro}
         </SectionHeading>
-        <div className="flex gap-2">
-          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(-1)} aria-label="Unroll to earlier years">
-            <ChevronLeft />
-          </Button>
-          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(1)} aria-label="Unroll to later years">
-            <ChevronRight />
-          </Button>
-        </div>
       </div>
 
       {/* One long cloth, unrolling sideways from a wooden roller. */}
@@ -117,8 +45,7 @@ export function HistorySection() {
           tabIndex={0}
           role="region"
           aria-label="History timeline. Scroll sideways to unroll the years."
-          onPointerMove={onPointerMove}
-          onPointerLeave={() => setSpeed(0)}
+          {...handlers}
           className="snap-x snap-mandatory overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson [scrollbar-color:var(--accent-gold)_transparent]"
         >
           <div className="w-max bg-[#FFFDF6] shadow-[0_24px_40px_-30px_rgba(51,72,84,0.6)]" style={{ backgroundImage: CLOTH }}>

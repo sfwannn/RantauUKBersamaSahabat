@@ -29,7 +29,7 @@ export function AboutSection() {
         A nationwide kampung across Britain.
       </SectionHeading>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.15fr]">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div className="space-y-8">
           {/* hang tag on a thread */}
           <div className="relative pl-6" data-reveal="left">

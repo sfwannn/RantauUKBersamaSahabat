@@ -1,8 +1,13 @@
+"use client";
+
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PortraitPlaceholder } from "@/components/motifs/Craft";
 import { clothEdge, clothKepala, Rambu, songketCloth } from "@/components/motifs/SongketDivider";
 import { content } from "@/lib/content";
+import { useEdgeRoll } from "@/lib/useEdgeRoll";
 
 const { committee } = content;
 
@@ -15,73 +20,122 @@ const BAMBOO =
   "repeating-linear-gradient(90deg, transparent 0 128px, rgba(92,69,53,0.55) 128px 131px, rgba(255,255,255,0.35) 131px 133px, transparent 133px 140px), linear-gradient(180deg, #E8D3A0 0%, #C9A86A 45%, #9C7C45 100%)";
 
 export function CommitteeSection() {
+  // Edge autoscroll: resting the mouse near either end slides the strip that way.
+  const { ref: strip, edge, handlers } = useEdgeRoll("ul > li");
+  // Which ends of the line have more cloth past them, so the fades only show there.
+  const [more, setMore] = useState({ left: false, right: true });
+  const onScroll = () => {
+    const el = strip.current;
+    if (!el) return;
+    // a little slack: snapping to the first cloth still leaves the strip a few px in
+    const left = el.scrollLeft > 16;
+    const right = el.scrollLeft < el.scrollWidth - el.clientWidth - 16;
+    if (left !== more.left || right !== more.right) setMore({ left, right });
+  };
+
   return (
-    <section id="committee" aria-labelledby="committee-title" className="px-4 py-16 sm:px-8">
-      <SectionHeading n="04" label={`National committee, term ${committee.term}`} id="committee-title">
-        Led by volunteers from across Malaysia &amp; the UK.
-      </SectionHeading>
-      <p className="mt-3 max-w-[60ch] text-ink-muted">{committee.intro}</p>
+    <section id="committee" aria-labelledby="committee-title" className="py-16">
+      <div className="px-4 sm:px-8">
+        <SectionHeading n="04" label={`National committee, term ${committee.term}`} id="committee-title">
+          Led by volunteers from across Malaysia &amp; the UK.
+        </SectionHeading>
+      </div>
 
-      {/* Each member's kain songket is hung over a bamboo pole to dry. */}
-      <ul className="mt-12 grid items-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {committee.members.map((m, i) => {
-          const ground = grounds[i];
-          return (
-            <li key={m.name} className="relative pt-3">
-              {/* bamboo pole: each item draws its stretch, so the pole runs across the whole row */}
-              <span
-                aria-hidden="true"
-                className="absolute top-0 -right-3 -left-3 z-10 h-5 shadow-[0_6px_8px_-4px_rgba(0,0,0,0.45)]"
-                style={{ background: BAMBOO }}
-              />
-              <article
-                data-reveal="unfurl"
-                className={`relative flex flex-col text-white shadow-[0_18px_28px_-18px_rgba(0,0,0,0.65)] ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.5deg]"} origin-top`}
-                style={{ backgroundImage: songketCloth(ground), backgroundSize: "32px 32px", ["--d" as string]: `${(i % 4) * 140}ms` }}
-              >
-                {/* the fold over the pole, shaded */}
-                <span aria-hidden="true" className="h-4 bg-linear-to-b from-black/45 to-transparent" />
-
-                <div className="relative flex flex-1">
-                  <span aria-hidden="true" className="w-3 shrink-0" style={{ backgroundImage: clothEdge(ground), backgroundSize: "12px 12px" }} />
-                  <div className={`flex flex-1 flex-col items-center gap-3 px-4 pt-4 ${lengths[i]}`}>
-                    <Avatar className="size-24 rounded-[3px] p-1 ring-2 ring-[#E8B83A] after:hidden" style={{ backgroundColor: ground }}>
-                      <AvatarFallback className="overflow-hidden rounded-[2px] bg-transparent p-0">
-                        <PortraitPlaceholder className="size-full" />
-                        <span className="sr-only">Photo placeholder for {m.name}</span>
-                      </AvatarFallback>
-                    </Avatar>
-
-                    {/* woven cartouche: a calm panel so the words read over the pattern */}
-                    <div
-                      className="w-full px-4 py-4 text-center shadow-[inset_0_0_0_1px_rgba(232,184,58,0.85),inset_0_0_0_4px_var(--g),inset_0_0_0_5px_rgba(232,184,58,0.45)]"
-                      style={{ backgroundColor: ground, ["--g" as string]: ground }}
+      {/* Every member's kain songket hangs side by side on one long bamboo pole; slide along it to meet them all. */}
+      <div className="relative mt-10">
+        <div
+          ref={strip}
+          tabIndex={0}
+          role="region"
+          aria-label="Committee members. Scroll sideways to see everyone."
+          onScroll={onScroll}
+          {...handlers}
+          className="snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:scroll-px-8 sm:px-8 [scrollbar-color:var(--accent-gold)_transparent]"
+        >
+          <div className="relative w-max pt-3">
+            {/* one bamboo pole running the whole length of the line */}
+            <span
+              aria-hidden="true"
+              className="absolute top-0 -right-3 -left-3 z-10 h-5 shadow-[0_6px_8px_-4px_rgba(0,0,0,0.45)]"
+              style={{ background: BAMBOO }}
+            />
+            <ul className="flex items-start gap-6 px-2">
+              {committee.members.map((m, i) => {
+                const ground = grounds[i];
+                return (
+                  <li key={m.name} className="relative w-[260px] shrink-0 snap-start sm:w-[280px]">
+                    <article
+                      data-reveal="unfurl"
+                      className={`relative flex flex-col text-white shadow-[0_18px_28px_-18px_rgba(0,0,0,0.65)] ${i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.5deg]"} origin-top`}
+                      style={{ backgroundImage: songketCloth(ground), backgroundSize: "32px 32px", ["--d" as string]: `${(i % 4) * 140}ms` }}
                     >
-                      <p className="text-[0.7rem] font-bold tracking-[0.1em] text-[#F3CF6A] uppercase">{m.role}</p>
-                      <h3 className="mt-1 font-display text-xl leading-tight font-bold">{m.name}</h3>
-                      <p className="mt-1 text-xs text-white/80">
-                        {m.hometown} → {m.uk_base}
-                      </p>
-                      <p className="mt-3 text-sm leading-relaxed text-white/85">{m.bio}</p>
-                      <p className="mt-3 border-t border-dashed border-[#E8B83A]/60 pt-3 font-display text-base leading-snug italic">
-                        &ldquo;{m.quote}&rdquo;
-                      </p>
-                    </div>
-                  </div>
-                  <span aria-hidden="true" className="w-3 shrink-0" style={{ backgroundImage: clothEdge(ground), backgroundSize: "12px 12px" }} />
-                </div>
-
-                {/* kepala kain: gold pucuk rebung band, then the loose fringe */}
-                <span aria-hidden="true" className="h-[2px] bg-[#E8B83A]" />
-                <span aria-hidden="true" className="h-[22px]" style={{ backgroundImage: clothKepala(ground), backgroundSize: "24px 22px" }} />
-                <span aria-hidden="true" className="h-[2px] bg-[#E8B83A]" />
-                <span aria-hidden="true" className="h-3" style={{ backgroundColor: ground }} />
-                <Rambu color={ground} className="absolute -bottom-5 left-0 h-5" />
-              </article>
-            </li>
-          );
-        })}
-      </ul>
+                      {/* the fold over the pole, shaded */}
+                      <span aria-hidden="true" className="h-4 bg-linear-to-b from-black/45 to-transparent" />
+      
+                      <div className="relative flex flex-1">
+                        <span aria-hidden="true" className="w-3 shrink-0" style={{ backgroundImage: clothEdge(ground), backgroundSize: "12px 12px" }} />
+                        <div className={`flex flex-1 flex-col items-center gap-3 px-4 pt-4 ${lengths[i]}`}>
+                          <Avatar className="size-24 rounded-[3px] p-1 ring-2 ring-[#E8B83A] after:hidden" style={{ backgroundColor: ground }}>
+                            <AvatarFallback className="overflow-hidden rounded-[2px] bg-transparent p-0">
+                              <PortraitPlaceholder className="size-full" />
+                              <span className="sr-only">Photo placeholder for {m.name}</span>
+                            </AvatarFallback>
+                          </Avatar>
+      
+                          {/* woven cartouche: a calm panel so the words read over the pattern */}
+                          <div
+                            className="w-full px-4 py-4 text-center shadow-[inset_0_0_0_1px_rgba(232,184,58,0.85),inset_0_0_0_4px_var(--g),inset_0_0_0_5px_rgba(232,184,58,0.45)]"
+                            style={{ backgroundColor: ground, ["--g" as string]: ground }}
+                          >
+                            <p className="text-[0.7rem] font-bold tracking-[0.1em] text-[#F3CF6A] uppercase">{m.role}</p>
+                            <h3 className="mt-1 font-display text-xl leading-tight font-bold">{m.name}</h3>
+                            <p className="mt-1 text-xs text-white/80">
+                              {m.hometown} → {m.uk_base}
+                            </p>
+                            <p className="mt-3 text-sm leading-relaxed text-white/85">{m.bio}</p>
+                            <p className="mt-3 border-t border-dashed border-[#E8B83A]/60 pt-3 font-display text-base leading-snug italic">
+                              &ldquo;{m.quote}&rdquo;
+                            </p>
+                          </div>
+                        </div>
+                        <span aria-hidden="true" className="w-3 shrink-0" style={{ backgroundImage: clothEdge(ground), backgroundSize: "12px 12px" }} />
+                      </div>
+      
+                      {/* kepala kain: gold pucuk rebung band, then the loose fringe */}
+                      <span aria-hidden="true" className="h-[2px] bg-[#E8B83A]" />
+                      <span aria-hidden="true" className="h-[22px]" style={{ backgroundImage: clothKepala(ground), backgroundSize: "24px 22px" }} />
+                      <span aria-hidden="true" className="h-[2px] bg-[#E8B83A]" />
+                      <span aria-hidden="true" className="h-3" style={{ backgroundColor: ground }} />
+                      <Rambu color={ground} className="absolute -bottom-5 left-0 h-5" />
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+        {/* soft fades at either end: a hint that the line carries on that way */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-y-0 left-0 w-16 bg-linear-to-r from-page to-transparent transition-opacity duration-300 ${more.left ? "opacity-100" : "opacity-0"}`}
+        />
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-page to-transparent transition-opacity duration-300 ${more.right ? "opacity-100" : "opacity-0"}`}
+        />
+        {/* cue that shows which way the line is sliding */}
+        {([-1, 1] as const).map((d) => (
+          <span
+            key={d}
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-1/2 z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ink text-gold shadow-[inset_0_0_0_2px_var(--ink-primary),inset_0_0_0_3.5px_var(--accent-gold),0_8px_16px_-6px_rgba(0,0,0,0.5)] transition-opacity duration-300 ${
+              d < 0 ? "left-4" : "right-4"
+            } ${edge === d ? "opacity-100" : "opacity-0"}`}
+          >
+            {d < 0 ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+          </span>
+        ))}
+      </div>
     </section>
   );
 }
