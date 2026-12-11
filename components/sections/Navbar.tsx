@@ -60,7 +60,7 @@ export function Navbar() {
             </ul>
           </nav>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* phones only have room for "Join"; the full label takes over from sm up */}
+            {/* phones only have room for "Join us"; the full label takes over from sm up */}
             <Button
               variant="kain"
               size="lg"
@@ -68,7 +68,7 @@ export function Navbar() {
               onClick={() => openModal("Join Rantau UK", join.body, "member")}
             >
               <span aria-hidden="true" className="sm:hidden">
-                Join
+                Join us
               </span>
               <span className="sr-only sm:not-sr-only">Become a Member</span>
             </Button>

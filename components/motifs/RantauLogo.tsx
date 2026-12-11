@@ -17,7 +17,8 @@ export function RantauLogo({ className, inverted = false, compact = false }: { c
           <WauKiteShape body="#334854" trim="#F9C535" />
         </g>
       </svg>
-      <span className="flex flex-col leading-none">
+      {/* under 360px the header has room only for the mark next to both buttons */}
+      <span className={cn("flex flex-col leading-none", compact && "max-[359px]:hidden")}>
         <span
           className={cn(
             "font-display text-xl font-bold tracking-wide whitespace-nowrap",

@@ -45,13 +45,16 @@ export function HeroSection() {
           <span aria-hidden="true" className="absolute top-1/2 -right-1 size-7 -translate-y-1/2 rounded-full bg-gold ring-4 ring-[#5C4535]" />
         </div>
         <div aria-hidden="true" className="relative mx-4 h-14 sm:mx-8" style={{ backgroundImage: WARP }}>
-          {/* torak: the shuttle crosses the warp once on load */}
-          <svg viewBox="0 0 140 26" className="loom-shuttle absolute top-1/2 w-28 -translate-y-1/2 drop-shadow-md sm:w-36">
-            <path d="M2 13C20 2 120 2 138 13C120 24 20 24 2 13Z" fill="#8A6A4F" />
-            <path d="M22 13C34 7 106 7 118 13C106 19 34 19 22 13Z" fill="#5C4535" />
-            <rect x="46" y="9" width="48" height="8" rx="4" fill="#F9C535" />
-            <path d="M50 11h40M50 13h40M50 15h40" stroke="#C9971C" strokeWidth="0.8" />
-          </svg>
+          {/* torak: the shuttle crosses the warp once on load. The full-width track moves,
+              so the slide is a transform and never triggers layout. */}
+          <span className="loom-shuttle absolute inset-0">
+            <svg viewBox="0 0 140 26" className="absolute top-1/2 left-[64%] w-28 -translate-y-1/2 drop-shadow-md sm:w-36">
+              <path d="M2 13C20 2 120 2 138 13C120 24 20 24 2 13Z" fill="#8A6A4F" />
+              <path d="M22 13C34 7 106 7 118 13C106 19 34 19 22 13Z" fill="#5C4535" />
+              <rect x="46" y="9" width="48" height="8" rx="4" fill="#F9C535" />
+              <path d="M50 11h40M50 13h40M50 15h40" stroke="#C9971C" strokeWidth="0.8" />
+            </svg>
+          </span>
         </div>
 
         <div className="relative mx-4 flex bg-[#FFFDF6] shadow-[0_30px_60px_-40px_rgba(51,72,84,0.55)] sm:mx-8" style={{ backgroundImage: CLOTH }}>
