@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Rantau UK heritage palette */
+:root {
+  --bg-page: #efecea;
+  --bg-surface: #ffffff;
+  --ink-primary: #334854;
+  --ink-muted: #5a6d78;
+  --accent-crimson: #e04462;
+  --accent-crimson-dark: #c4314e;
+  --accent-gold: #f9c535;
+  --border-subtle: rgba(51, 72, 84, 0.14);
+
+  /* shadcn tokens mapped onto the palette */
+  --background: var(--bg-page);
+  --foreground: var(--ink-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--ink-primary);
+  --primary: var(--accent-crimson);
+  --primary-foreground: #ffffff;
+  --secondary: #f6f1e4;
+  --secondary-foreground: var(--ink-primary);
+  --muted: #f3f0ec;
+  --muted-foreground: var(--ink-muted);
+  --accent: #fbf3d8;
+  --accent-foreground: var(--ink-primary);
+  --destructive: var(--accent-crimson-dark);
+  --border: var(--border-subtle);
+  --input: rgba(51, 72, 84, 0.22);
+  --ring: var(--accent-crimson);
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-display);
+
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-crimson: var(--accent-crimson);
+  --color-crimson-dark: var(--accent-crimson-dark);
+  --color-gold: var(--accent-gold);
+  --color-subtle: var(--border-subtle);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-foreground;
+    background-color: var(--bg-page);
+    /* dot grid + faint batik hibiscus watermark */
+    background-image:
+      radial-gradient(rgba(51, 72, 84, 0.07) 1px, transparent 1.2px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23334854' stroke-opacity='0.055' stroke-width='1.4'%3E%3Cg transform='translate(70 70)'%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(72)'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(144)'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(216)'/%3E%3Cpath d='M0-34C14-34 18-16 0 0C-18-16-14-34 0-34Z' transform='rotate(288)'/%3E%3Ccircle r='5'/%3E%3C/g%3E%3Cpath d='M150 190c20-30 50-30 70 0M160 200c14-18 36-18 50 0'/%3E%3Cpath d='M195 40l10 10-10 10-10-10z M40 200l7 7-7 7-7-7z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 18px 18px, 260px 260px;
+  }
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+  ::selection {
+    background: var(--accent-gold);
+    color: var(--ink-primary);
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply text-xs font-semibold tracking-[0.14em] text-crimson uppercase;
+  }
+  .section-title {
+    @apply font-display text-3xl leading-[1.1] font-bold tracking-tight text-ink sm:text-4xl;
+  }
+}
+
+/* One orchestrated entrance: the hero, staggered. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate(6px, -8px) rotate(3deg);
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.wau-drift {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: drift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .wau-drift {
+    animation: none;
+  }
+}
