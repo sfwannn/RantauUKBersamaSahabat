@@ -44,9 +44,9 @@ export function Navbar() {
           tucked ? "-translate-y-full" : ""
         }`}
       >
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-8">
           <a href="#top" className="rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" aria-label="Rantau UK, back to top">
-            <RantauLogo />
+            <RantauLogo compact />
           </a>
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-7 text-sm font-medium text-ink">
@@ -59,16 +59,20 @@ export function Navbar() {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* phones only have room for "Join"; the full label takes over from sm up */}
             <Button
               variant="kain"
               size="lg"
-              className="hidden px-4 sm:inline-flex"
+              className="px-2.5 sm:px-4"
               onClick={() => openModal("Join Rantau UK", join.body, "member")}
             >
-              Join Free
+              <span aria-hidden="true" className="sm:hidden">
+                Join
+              </span>
+              <span className="sr-only sm:not-sr-only">Become a Member</span>
             </Button>
-            <Button asChild variant="songket" size="lg" className="px-4">
+            <Button asChild variant="songket" size="lg" className="px-2.5 sm:px-4">
               <a href="#festival">Get Tickets</a>
             </Button>
           </div>
