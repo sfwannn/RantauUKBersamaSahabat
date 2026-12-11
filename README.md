@@ -2,12 +2,9 @@
 
 A one-page site for **Rantau UK**, a fictional network for Malaysians living in Britain. All of it is invented, and the page says so with a "Demo content — fictional organisation" label.
 
-The repo holds two builds of the same page:
+It's a Next.js app, in `app/` and `components/`. (An earlier plain HTML/CSS/JS version lives on in the git history.)
 
-- **Next.js app (current):** the entry. It's in `app/` and `components/`.
-- **Static version (original):** plain HTML, CSS and JS. It's in `index.html` and `assets/`.
-
-Neither one has a backend. Buttons such as "Get tickets" and "Join" open mock forms, and nothing anyone types in is sent or stored.
+There is no backend. Buttons such as "Get tickets" and "Join" open mock forms, and nothing anyone types in is sent or stored.
 
 ---
 
@@ -59,7 +56,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 (via `@tailwindcss
 | `app/globals.css` | Theme tokens (CSS variables) and the Tailwind theme |
 | `components/sections/` | One component per page section |
 | `components/motifs/` | Original SVG art: logo, songket divider, bunga raya, wau kite, site map, UK chapter map, history vignettes |
-| `components/ActionModal.tsx` | The mock-form dialog (no network, no storage) |
+| `components/ActionModal.tsx` | Opens the mock-form dialog; loads `ActionModalDialog.tsx` on first use |
+| `components/ActionModalDialog.tsx` | The mock-form dialog itself (no network, no storage) |
 | `components/HeroSlider.tsx` | Hero carousel |
 | `components/PhotoSlot.tsx` | Shows a photo, or a woven placeholder when no photo is set |
 | `components/ScrollMotion.tsx` | Scroll-reveal and motion helpers |
@@ -80,8 +78,6 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 (via `@tailwindcss
 
 Edit `data/content.json`. The Next.js app imports it directly, so your change shows up on the next reload. Keep the `_notice` and `_rules` fields: they hold the demo disclaimer and the no-backend rule.
 
-If you also maintain the static version, copy the same JSON into `assets/js/content.js` (see below).
-
 ### Photos
 
 1. Put the image in `public/photos/`.
@@ -101,21 +97,6 @@ The colours are CSS variables at the top of `app/globals.css`:
 | `--accent-gold` | Songket gold thread |
 
 The shadcn tokens (`--primary`, `--border` and so on) map onto these, so change the base tokens rather than the components. The design rules this repo follows are in `CLAUDE.md`, and the reasoning behind the design is in `docs/superpowers/specs/`.
-
----
-
-## Static version (original)
-
-Open `index.html` in a browser. There is no build step.
-
-| Path | What it is |
-|---|---|
-| `index.html` | The page |
-| `assets/css/styles.css` | Styles (the "songket at night" theme) |
-| `assets/js/content.js` | The content, copied from `data/content.json` |
-| `assets/js/main.js` | Rendering, tabs, timeline, countdown, mock forms |
-
-`assets/js/content.js` is a copy, not a link. If you change `data/content.json`, copy it into `content.js` too, or the static page will keep showing the old text.
 
 ---
 

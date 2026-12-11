@@ -12,8 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Legacy static site and design tooling output, not part of the Next.js app.
-    "assets/**",
+    // Wireframe and design tooling output, not part of the Next.js app.
     "wireframes/**",
     "design-review/**",
   ]),
