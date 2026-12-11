@@ -136,6 +136,11 @@ export function CommitteeSection() {
           </span>
         ))}
       </div>
+      {/* a small note pinned under the line, rather than crowding the heading */}
+      <p className="mt-2 flex items-center gap-2 px-4 font-display text-sm text-ink-muted italic sm:px-8">
+        <span aria-hidden="true" className="size-2 shrink-0 rotate-45 bg-gold" />
+        {committee.intro}
+      </p>
     </section>
   );
 }
