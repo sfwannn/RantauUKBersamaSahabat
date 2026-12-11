@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -26,28 +26,66 @@ export function CommitteeSection() {
   const onScroll = () => {
     const el = strip.current;
     if (!el) return;
-    const left = el.scrollLeft > 4;
-    const right = el.scrollLeft < el.scrollWidth - el.clientWidth - 4;
+    // a little slack: snapping to the first cloth still leaves the strip a few px in
+    const left = el.scrollLeft > 16;
+    const right = el.scrollLeft < el.scrollWidth - el.clientWidth - 16;
     if (left !== more.left || right !== more.right) setMore({ left, right });
   };
+
+  // Auto-scroll: slide on by one cloth every few seconds, back to the start after the last.
+  // It holds while the pointer or keyboard focus is on the strip, for a while after anyone
+  // scrolls it themselves, while it's off screen, and stays off for reduced motion.
+  const [playing, setPlaying] = useState(true);
+  const hold = useRef(false);
+  const lastTouched = useRef(0);
+  const touched = () => (lastTouched.current = Date.now());
+
   // Slide along the pole by one cloth (its width plus the gap).
-  const move = (dir: 1 | -1) => {
+  const step = (dir: 1 | -1) => {
     const el = strip.current;
     const first = el?.querySelector("li");
     if (!el || !first) return;
     el.scrollBy({ left: dir * (first.getBoundingClientRect().width + 24), behavior: "smooth" });
   };
+  const move = (dir: 1 | -1) => {
+    touched();
+    step(dir);
+  };
+
+  useEffect(() => {
+    const el = strip.current;
+    if (!el || !playing || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    const id = window.setInterval(() => {
+      if (!visible || hold.current || document.hidden || Date.now() - lastTouched.current < 6000) return;
+      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 16) el.scrollTo({ left: 0, behavior: "smooth" });
+      else step(1);
+    }, 3500);
+    return () => {
+      window.clearInterval(id);
+      io.disconnect();
+    };
+  }, [playing]);
 
   return (
     <section id="committee" aria-labelledby="committee-title" className="py-16">
       <div className="flex flex-wrap items-end justify-between gap-6 px-4 sm:px-8">
-        <div>
-          <SectionHeading n="04" label={`National committee, term ${committee.term}`} id="committee-title">
-            Led by volunteers from across Malaysia &amp; the UK.
-          </SectionHeading>
-          <p className="mt-3 max-w-[60ch] text-ink-muted">{committee.intro}</p>
-        </div>
+        <SectionHeading n="04" label={`National committee, term ${committee.term}`} id="committee-title">
+          Led by volunteers from across Malaysia &amp; the UK.
+        </SectionHeading>
         <div className="flex gap-2">
+          <Button
+            variant="kain"
+            size="icon-lg"
+            className="size-11"
+            onClick={() => setPlaying((p) => !p)}
+            aria-pressed={!playing}
+            aria-label={playing ? "Pause automatic scrolling" : "Resume automatic scrolling"}
+          >
+            {playing ? <Pause /> : <Play />}
+          </Button>
           <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(-1)} aria-label="Previous committee members">
             <ChevronLeft />
           </Button>
@@ -65,6 +103,12 @@ export function CommitteeSection() {
           role="region"
           aria-label="Committee members. Scroll sideways to see everyone."
           onScroll={onScroll}
+          onPointerEnter={(e) => e.pointerType === "mouse" && (hold.current = true)}
+          onPointerLeave={() => (hold.current = false)}
+          onFocus={() => (hold.current = true)}
+          onBlur={() => (hold.current = false)}
+          onTouchStart={touched}
+          onWheel={touched}
           className="snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:scroll-px-8 sm:px-8 [scrollbar-color:var(--accent-gold)_transparent]"
         >
           <div className="relative w-max pt-3">
