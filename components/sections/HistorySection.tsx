@@ -1,7 +1,6 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HistoryVignette } from "@/components/motifs/HistoryVignette";
 import { SongketDivider, songketFieldBackground } from "@/components/motifs/SongketDivider";
@@ -25,22 +24,13 @@ function WeftStripe() {
 export function HistorySection() {
   // Edge autoscroll: resting the mouse near either end slides the strip that way.
   const { ref: strip, edge, handlers } = useEdgeRoll("ol > li");
-  const move = (dir: 1 | -1) => strip.current?.scrollBy({ left: dir * 360, behavior: "smooth" });
 
   return (
     <section id="history" aria-labelledby="history-title" className="py-16">
-      <div className="flex flex-wrap items-end justify-between gap-6 px-4 sm:px-8">
+      <div className="px-4 sm:px-8">
         <SectionHeading n="02" label="History" id="history-title" titleClassName="max-w-[24ch]">
           {history.intro}
         </SectionHeading>
-        <div className="flex gap-2">
-          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(-1)} aria-label="Unroll to earlier years">
-            <ChevronLeft />
-          </Button>
-          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(1)} aria-label="Unroll to later years">
-            <ChevronRight />
-          </Button>
-        </div>
       </div>
 
       {/* One long cloth, unrolling sideways from a wooden roller. */}
