@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PortraitPlaceholder } from "@/components/motifs/Craft";
 import { clothEdge, clothKepala, Rambu, songketCloth } from "@/components/motifs/SongketDivider";
@@ -34,28 +33,12 @@ export function CommitteeSection() {
     if (left !== more.left || right !== more.right) setMore({ left, right });
   };
 
-  // Slide along the pole by one cloth (its width plus the gap).
-  const move = (dir: 1 | -1) => {
-    const el = strip.current;
-    const first = el?.querySelector("li");
-    if (!el || !first) return;
-    el.scrollBy({ left: dir * (first.getBoundingClientRect().width + 24), behavior: "smooth" });
-  };
-
   return (
     <section id="committee" aria-labelledby="committee-title" className="py-16">
-      <div className="flex flex-wrap items-end justify-between gap-6 px-4 sm:px-8">
+      <div className="px-4 sm:px-8">
         <SectionHeading n="04" label={`National committee, term ${committee.term}`} id="committee-title">
           Led by volunteers from across Malaysia &amp; the UK.
         </SectionHeading>
-        <div className="flex gap-2">
-          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(-1)} aria-label="Previous committee members">
-            <ChevronLeft />
-          </Button>
-          <Button variant="kain" size="icon-lg" className="size-11" onClick={() => move(1)} aria-label="Next committee members">
-            <ChevronRight />
-          </Button>
-        </div>
       </div>
 
       {/* Every member's kain songket hangs side by side on one long bamboo pole; slide along it to meet them all. */}
